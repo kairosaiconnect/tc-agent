@@ -1,0 +1,260 @@
+form_id: f14-counter
+pages: 1
+page_width: 612
+page_height: 792
+origin: top-left
+units: pt
+fields:
+  counter_number:
+    page: 1
+    x: 358
+    y: 73.5
+    font_size: 9
+    max_width: 96
+    type: text
+    required: true
+  property_address_1:
+    page: 1
+    x: 56
+    y: 167.0
+    font_size: 9
+    max_width: 514
+    type: text
+    required: true
+  property_address_2:
+    page: 1
+    x: 56
+    y: 178.5
+    font_size: 9
+    max_width: 514
+    type: text
+    required: false
+  buyer_name:
+    page: 1
+    x: 146
+    y: 190.0
+    font_size: 9
+    max_width: 380
+    type: text
+    required: true
+  seller_name:
+    page: 1
+    x: 56
+    y: 201.5
+    font_size: 9
+    max_width: 490
+    type: text
+    required: false
+  offer_date:
+    page: 1
+    x: 80
+    y: 213.1
+    font_size: 8
+    max_width: 136
+    type: text
+    required: false
+  expire_date:
+    page: 1
+    x: 68
+    y: 386.5
+    font_size: 8
+    max_width: 148
+    type: text
+    required: true
+  expire_time:
+    page: 1
+    x: 258
+    y: 386.5
+    font_size: 8
+    max_width: 54
+    type: text
+    required: true
+  expire_am:
+    page: 1
+    x: 320.1
+    y: 379.0
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  expire_pm:
+    page: 1
+    x: 362.5
+    y: 379.0
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  sign_day:
+    page: 1
+    x: 118
+    y: 474.1
+    font_size: 8
+    max_width: 24
+    type: text
+    required: false
+  sign_month:
+    page: 1
+    x: 179
+    y: 474.1
+    font_size: 8
+    max_width: 84
+    type: text
+    required: false
+  sign_year:
+    page: 1
+    x: 273
+    y: 474.1
+    font_size: 8
+    max_width: 34
+    type: text
+    required: false
+  sign_time:
+    page: 1
+    x: 327
+    y: 474.1
+    font_size: 8
+    max_width: 40
+    type: text
+    required: false
+  sign_am:
+    page: 1
+    x: 371.6
+    y: 466.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  sign_pm:
+    page: 1
+    x: 406.9
+    y: 466.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  term_1:
+    page: 1
+    x: 56
+    y: 224.5
+    font_size: 8
+    max_width: 510
+    type: text
+    required: true
+  term_2:
+    page: 1
+    x: 56
+    y: 236.0
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  term_3:
+    page: 1
+    x: 56
+    y: 247.5
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  term_4:
+    page: 1
+    x: 56
+    y: 259.0
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  term_5:
+    page: 1
+    x: 56
+    y: 270.6
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  term_6:
+    page: 1
+    x: 56
+    y: 282.1
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  term_7:
+    page: 1
+    x: 56
+    y: 293.5
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  term_8:
+    page: 1
+    x: 56
+    y: 305.0
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  term_9:
+    page: 1
+    x: 56
+    y: 316.5
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  term_10:
+    page: 1
+    x: 56
+    y: 328.0
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+signatures:
+- id: buyer_1_signature
+  role: Buyer
+  kind: signature
+  page: 1
+  x: 92
+  y: 478
+  w: 214
+  h: 16
+  required: true
+  when: send
+- id: buyer_2_signature
+  role: Buyer2
+  kind: signature
+  page: 1
+  x: 356
+  y: 478
+  w: 216
+  h: 16
+  required: false
+  when: send
+- id: seller_1_signature
+  role: Seller
+  kind: signature
+  page: 1
+  x: 94
+  y: 544
+  w: 214
+  h: 16
+  required: true
+  when: later
+- id: seller_2_signature
+  role: Seller2
+  kind: signature
+  page: 1
+  x: 358
+  y: 544
+  w: 216
+  h: 16
+  required: false
+  when: later

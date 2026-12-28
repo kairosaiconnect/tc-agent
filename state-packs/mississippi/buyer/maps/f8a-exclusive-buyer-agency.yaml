@@ -1,0 +1,284 @@
+form_id: f8a-exclusive-buyer-agency
+pages: 4
+page_width: 612
+page_height: 792
+origin: top-left
+units: pt
+fields:
+  buyer_name:
+    page: 1
+    x: 122
+    y: 152.5
+    font_size: 9
+    max_width: 448
+    type: text
+    required: true
+  buyer_address:
+    page: 1
+    x: 128
+    y: 164.0
+    font_size: 9
+    max_width: 442
+    type: text
+    required: false
+  buyer_phone_cell:
+    page: 1
+    x: 112
+    y: 175.5
+    font_size: 8
+    max_width: 114
+    type: text
+    required: false
+  buyer_phone_work:
+    page: 1
+    x: 279
+    y: 175.5
+    font_size: 8
+    max_width: 122
+    type: text
+    required: false
+  buyer_phone_home:
+    page: 1
+    x: 456
+    y: 175.5
+    font_size: 8
+    max_width: 116
+    type: text
+    required: false
+  buyer_email:
+    page: 1
+    x: 85
+    y: 187.0
+    font_size: 8
+    max_width: 484
+    type: text
+    required: false
+  brokerage_name:
+    page: 1
+    x: 178
+    y: 210.5
+    font_size: 9
+    max_width: 392
+    type: text
+    required: true
+  brokerage_address:
+    page: 1
+    x: 128
+    y: 222.1
+    font_size: 9
+    max_width: 442
+    type: text
+    required: false
+  brokerage_phone_cell:
+    page: 1
+    x: 112
+    y: 233.5
+    font_size: 8
+    max_width: 194
+    type: text
+    required: false
+  brokerage_phone_work:
+    page: 1
+    x: 360
+    y: 233.5
+    font_size: 8
+    max_width: 210
+    type: text
+    required: false
+  brokerage_email:
+    page: 1
+    x: 85
+    y: 245.0
+    font_size: 8
+    max_width: 484
+    type: text
+    required: false
+  expire_date:
+    page: 1
+    x: 514
+    y: 294.6
+    font_size: 7
+    max_width: 60
+    type: text
+    required: false
+  expire_time:
+    page: 1
+    x: 94
+    y: 306.1
+    font_size: 8
+    max_width: 74
+    type: text
+    required: false
+  expire_am:
+    page: 1
+    x: 181.1
+    y: 298.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  expire_pm:
+    page: 1
+    x: 222.3
+    y: 298.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  geo_checked:
+    page: 1
+    x: 179.8
+    y: 356.5
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  geo_area:
+    page: 1
+    x: 56
+    y: 375.6
+    font_size: 8
+    max_width: 514
+    type: text
+    required: false
+  price_low:
+    page: 1
+    x: 192
+    y: 422.0
+    font_size: 8
+    max_width: 96
+    type: money
+    required: false
+  price_high:
+    page: 1
+    x: 315
+    y: 422.0
+    font_size: 8
+    max_width: 90
+    type: money
+    required: false
+  comp_percent_checked:
+    page: 1
+    x: 54.0
+    y: 484.5
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  comp_percent:
+    page: 1
+    x: 71
+    y: 492.0
+    font_size: 8
+    max_width: 42
+    type: text
+    required: false
+  wwreb_attached:
+    page: 4
+    x: 226.9
+    y: 189.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: true
+  wwreb_not_attached:
+    page: 4
+    x: 294.2
+    y: 189.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  sign_day:
+    page: 4
+    x: 118
+    y: 227.3
+    font_size: 8
+    max_width: 24
+    type: text
+    required: false
+  sign_month:
+    page: 4
+    x: 179
+    y: 227.3
+    font_size: 8
+    max_width: 118
+    type: text
+    required: false
+  sign_year:
+    page: 4
+    x: 308
+    y: 227.3
+    font_size: 8
+    max_width: 56
+    type: text
+    required: false
+  buyer_print:
+    page: 4
+    x: 107
+    y: 280.0
+    font_size: 8
+    max_width: 194
+    type: text
+    required: true
+  buyer_print_2:
+    page: 4
+    x: 372
+    y: 280.0
+    font_size: 8
+    max_width: 198
+    type: text
+    required: false
+  broker_firm:
+    page: 4
+    x: 161
+    y: 306.5
+    font_size: 8
+    max_width: 408
+    type: text
+    required: true
+  broker_print:
+    page: 4
+    x: 107
+    y: 375.0
+    font_size: 8
+    max_width: 224
+    type: text
+    required: true
+signatures:
+- id: buyer_1_signature
+  role: Buyer
+  kind: signature
+  page: 4
+  x: 94
+  y: 240
+  w: 208
+  h: 16
+  required: true
+  when: send
+- id: buyer_2_signature
+  role: Buyer2
+  kind: signature
+  page: 4
+  x: 358
+  y: 240
+  w: 214
+  h: 16
+  required: false
+  when: send
+- id: broker_signature
+  role: Licensee
+  kind: signature
+  page: 4
+  x: 54
+  y: 313
+  w: 280
+  h: 22
+  required: true
+  when: send

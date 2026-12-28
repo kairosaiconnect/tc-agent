@@ -1,0 +1,1132 @@
+form_id: f1-contract
+pages: 7
+page_width: 612
+page_height: 792
+origin: top-left
+units: pt
+fields:
+  buyer_name:
+    page: 1
+    x: 148
+    y: 155.5
+    font_size: 9
+    max_width: 420
+    type: text
+    required: true
+  seller_name:
+    page: 1
+    x: 82
+    y: 167.0
+    font_size: 9
+    max_width: 488
+    type: text
+    required: false
+  property_legal_1:
+    page: 1
+    x: 186
+    y: 202.0
+    font_size: 9
+    max_width: 384
+    type: text
+    required: true
+  property_legal_2:
+    page: 1
+    x: 56
+    y: 213.5
+    font_size: 9
+    max_width: 514
+    type: text
+    required: false
+  street_address:
+    page: 1
+    x: 56
+    y: 225.1
+    font_size: 8
+    max_width: 188
+    type: text
+    required: true
+  city:
+    page: 1
+    x: 257
+    y: 225.1
+    font_size: 8
+    max_width: 90
+    type: text
+    required: true
+  zip:
+    page: 1
+    x: 360
+    y: 225.1
+    font_size: 8
+    max_width: 46
+    type: text
+    required: false
+  county:
+    page: 1
+    x: 424
+    y: 225.1
+    font_size: 8
+    max_width: 94
+    type: text
+    required: true
+  ppin_1:
+    page: 1
+    x: 286
+    y: 245.7
+    font_size: 8
+    max_width: 88
+    type: text
+    required: false
+  ppin_2:
+    page: 1
+    x: 385
+    y: 245.7
+    font_size: 8
+    max_width: 84
+    type: text
+    required: false
+  ppin_3:
+    page: 1
+    x: 480
+    y: 245.7
+    font_size: 8
+    max_width: 92
+    type: text
+    required: false
+  drapes_remain:
+    page: 1
+    x: 533.7
+    y: 284.2
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  fridge_will:
+    page: 1
+    x: 259.4
+    y: 364.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  fridge_will_not:
+    page: 1
+    x: 299.8
+    y: 364.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  purchase_price:
+    page: 1
+    x: 336
+    y: 395.7
+    font_size: 9
+    max_width: 154
+    type: money
+    required: true
+  earnest_tendered:
+    page: 1
+    x: 72.0
+    y: 445.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  earnest_amount:
+    page: 1
+    x: 221
+    y: 453.1
+    font_size: 8
+    max_width: 72
+    type: money
+    required: false
+  earnest_holder_listing:
+    page: 1
+    x: 453.7
+    y: 445.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  earnest_holder_buyer:
+    page: 1
+    x: 530.6
+    y: 445.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  earnest_not_tendered:
+    page: 1
+    x: 72.0
+    y: 520.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  earnest_later_amount:
+    page: 1
+    x: 280
+    y: 539.6
+    font_size: 8
+    max_width: 68
+    type: money
+    required: false
+  earnest_later_listing:
+    page: 1
+    x: 503.9
+    y: 532.1
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  earnest_later_buyer_broker:
+    page: 1
+    x: 54.0
+    y: 543.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  earnest_escrow_attached:
+    page: 1
+    x: 72.0
+    y: 618.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  loan_applicable:
+    page: 2
+    x: 191.5
+    y: 153.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  loan_fha:
+    page: 2
+    x: 72.0
+    y: 164.9
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  loan_va:
+    page: 2
+    x: 72.0
+    y: 176.1
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  loan_conventional:
+    page: 2
+    x: 72.0
+    y: 187.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  loan_usda_direct:
+    page: 2
+    x: 72.0
+    y: 198.6
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  loan_usda_guaranteed:
+    page: 2
+    x: 72.0
+    y: 209.9
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  loan_renovation:
+    page: 2
+    x: 72.0
+    y: 221.1
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  loan_renovation_type:
+    page: 2
+    x: 282
+    y: 228.7
+    font_size: 8
+    max_width: 164
+    type: text
+    required: false
+  loan_other:
+    page: 2
+    x: 72.0
+    y: 232.4
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  loan_other_text:
+    page: 2
+    x: 116
+    y: 239.9
+    font_size: 8
+    max_width: 330
+    type: text
+    required: false
+  loan_unspecified:
+    page: 2
+    x: 72.0
+    y: 243.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  appraisal_applicable:
+    page: 2
+    x: 195.2
+    y: 615.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  appraisal_not_applicable:
+    page: 2
+    x: 266.2
+    y: 615.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  sale_without_warranty:
+    page: 2
+    x: 54.0
+    y: 672.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  inspections:
+    page: 3
+    x: 54.0
+    y: 70.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: true
+  inspection_negotiate_days:
+    page: 3
+    x: 555
+    y: 277.9
+    font_size: 8
+    max_width: 20
+    type: text
+    required: false
+  wdir_na:
+    page: 3
+    x: 322.5
+    y: 454.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  wdir_buyer:
+    page: 3
+    x: 401.2
+    y: 454.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  wdir_seller:
+    page: 3
+    x: 445.9
+    y: 454.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  closing_day:
+    page: 4
+    x: 130
+    y: 127.3
+    font_size: 8
+    max_width: 30
+    type: text
+    required: true
+  closing_month:
+    page: 4
+    x: 194
+    y: 127.3
+    font_size: 8
+    max_width: 90
+    type: text
+    required: true
+  closing_year:
+    page: 4
+    x: 295
+    y: 127.3
+    font_size: 8
+    max_width: 40
+    type: text
+    required: true
+  deed_general:
+    page: 4
+    x: 328.1
+    y: 142.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  deed_special:
+    page: 4
+    x: 460.0
+    y: 142.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  deed_assignment:
+    page: 4
+    x: 54.0
+    y: 154.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  deed_quitclaim:
+    page: 4
+    x: 166.8
+    y: 154.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  vesting_names:
+    page: 4
+    x: 56
+    y: 173.3
+    font_size: 8
+    max_width: 510
+    type: text
+    required: true
+  propane_prorate:
+    page: 4
+    x: 445.0
+    y: 303.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  seller_contribution:
+    page: 4
+    x: 72.0
+    y: 326.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  seller_contribution_amount:
+    page: 4
+    x: 488
+    y: 334.3
+    font_size: 8
+    max_width: 84
+    type: money
+    required: false
+  possession_at_closing:
+    page: 4
+    x: 72.0
+    y: 372.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: true
+  possession_addendum:
+    page: 4
+    x: 72.0
+    y: 384.2
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  mls_name:
+    page: 4
+    x: 490
+    y: 426.8
+    font_size: 7
+    max_width: 82
+    type: text
+    required: false
+  pcds_received:
+    page: 4
+    x: 54.0
+    y: 453.9
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  pcds_not_received:
+    page: 4
+    x: 54.0
+    y: 476.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  buyer_brokerage:
+    page: 5
+    x: 158
+    y: 311.4
+    font_size: 8
+    max_width: 148
+    type: text
+    required: true
+  buyer_agent:
+    page: 5
+    x: 384
+    y: 311.4
+    font_size: 8
+    max_width: 188
+    type: text
+    required: true
+  buyer_brokerage_address:
+    page: 5
+    x: 192
+    y: 322.8
+    font_size: 8
+    max_width: 378
+    type: text
+    required: false
+  buyer_brokerage_license:
+    page: 5
+    x: 208
+    y: 334.3
+    font_size: 8
+    max_width: 98
+    type: text
+    required: false
+  buyer_agent_license:
+    page: 5
+    x: 435
+    y: 334.3
+    font_size: 8
+    max_width: 136
+    type: text
+    required: false
+  buyer_brokerage_phone:
+    page: 5
+    x: 185
+    y: 345.8
+    font_size: 8
+    max_width: 120
+    type: text
+    required: false
+  buyer_agent_phone:
+    page: 5
+    x: 412
+    y: 345.8
+    font_size: 8
+    max_width: 158
+    type: text
+    required: false
+  buyer_agent_email:
+    page: 5
+    x: 144
+    y: 357.3
+    font_size: 8
+    max_width: 426
+    type: text
+    required: false
+  listing_brokerage:
+    page: 5
+    x: 156
+    y: 377.9
+    font_size: 8
+    max_width: 150
+    type: text
+    required: false
+  listing_agent:
+    page: 5
+    x: 382
+    y: 377.9
+    font_size: 8
+    max_width: 188
+    type: text
+    required: false
+  listing_brokerage_address:
+    page: 5
+    x: 190
+    y: 389.4
+    font_size: 8
+    max_width: 380
+    type: text
+    required: false
+  listing_brokerage_license:
+    page: 5
+    x: 206
+    y: 400.8
+    font_size: 8
+    max_width: 100
+    type: text
+    required: false
+  listing_agent_license:
+    page: 5
+    x: 433
+    y: 400.8
+    font_size: 8
+    max_width: 138
+    type: text
+    required: false
+  listing_brokerage_phone:
+    page: 5
+    x: 183
+    y: 412.3
+    font_size: 8
+    max_width: 122
+    type: text
+    required: false
+  listing_agent_phone:
+    page: 5
+    x: 410
+    y: 412.3
+    font_size: 8
+    max_width: 160
+    type: text
+    required: false
+  listing_agent_email:
+    page: 5
+    x: 142
+    y: 424.4
+    font_size: 8
+    max_width: 428
+    type: text
+    required: false
+  agency_seller_only:
+    page: 5
+    x: 54.0
+    y: 439.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  agency_both:
+    page: 5
+    x: 54.0
+    y: 450.9
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  agency_dual:
+    page: 5
+    x: 54.0
+    y: 462.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  agency_buyer_only:
+    page: 5
+    x: 54.0
+    y: 485.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  comp_none:
+    page: 5
+    x: 72.0
+    y: 577.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  comp_buyer_pays:
+    page: 5
+    x: 72.0
+    y: 588.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  comp_offset:
+    page: 5
+    x: 72.0
+    y: 600.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  comp_seller_percent_checked:
+    page: 5
+    x: 86.4
+    y: 640.9
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  comp_seller_percent:
+    page: 5
+    x: 103
+    y: 648.4
+    font_size: 8
+    max_width: 56
+    type: text
+    required: false
+  comp_seller_dollar_checked:
+    page: 5
+    x: 86.4
+    y: 652.4
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  comp_seller_dollar:
+    page: 5
+    x: 110
+    y: 659.9
+    font_size: 8
+    max_width: 140
+    type: money
+    required: false
+  comp_listing_percent_checked:
+    page: 5
+    x: 86.4
+    y: 681.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  comp_listing_percent:
+    page: 5
+    x: 103
+    y: 688.8
+    font_size: 8
+    max_width: 56
+    type: text
+    required: false
+  comp_listing_dollar_checked:
+    page: 5
+    x: 86.4
+    y: 692.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  comp_listing_dollar:
+    page: 5
+    x: 110
+    y: 700.3
+    font_size: 8
+    max_width: 140
+    type: money
+    required: false
+  seller_email:
+    page: 6
+    x: 110
+    y: 475.8
+    font_size: 8
+    max_width: 460
+    type: text
+    required: false
+  listing_agent_email_notice:
+    page: 6
+    x: 141
+    y: 487.3
+    font_size: 8
+    max_width: 428
+    type: text
+    required: false
+  buyer_email:
+    page: 6
+    x: 110
+    y: 498.8
+    font_size: 8
+    max_width: 460
+    type: text
+    required: false
+  buyer_agent_email_notice:
+    page: 6
+    x: 137
+    y: 510.3
+    font_size: 8
+    max_width: 432
+    type: text
+    required: false
+  special_provisions_1:
+    page: 6
+    x: 56
+    y: 617.9
+    font_size: 8
+    max_width: 514
+    type: text
+    required: true
+  special_provisions_2:
+    page: 6
+    x: 56
+    y: 632.3
+    font_size: 8
+    max_width: 514
+    type: text
+    required: false
+  special_provisions_3:
+    page: 6
+    x: 56
+    y: 646.8
+    font_size: 8
+    max_width: 514
+    type: text
+    required: false
+  special_provisions_4:
+    page: 6
+    x: 56
+    y: 661.3
+    font_size: 8
+    max_width: 514
+    type: text
+    required: false
+  special_provisions_5:
+    page: 6
+    x: 56
+    y: 675.9
+    font_size: 8
+    max_width: 514
+    type: text
+    required: false
+  special_provisions_6:
+    page: 6
+    x: 56
+    y: 690.4
+    font_size: 8
+    max_width: 514
+    type: text
+    required: false
+  offer_expires_time:
+    page: 7
+    x: 278
+    y: 46.2
+    font_size: 8
+    max_width: 48
+    type: text
+    required: true
+  offer_expires_am:
+    page: 7
+    x: 367.4
+    y: 38.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  offer_expires_pm:
+    page: 7
+    x: 406.3
+    y: 38.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  offer_expires_date:
+    page: 7
+    x: 56
+    y: 57.8
+    font_size: 8
+    max_width: 140
+    type: text
+    required: true
+  attach_dual_agency:
+    page: 7
+    x: 54.0
+    y: 96.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_lead_paint:
+    page: 7
+    x: 297.0
+    y: 96.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_repair:
+    page: 7
+    x: 54.0
+    y: 108.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_option:
+    page: 7
+    x: 297.0
+    y: 108.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_refusal:
+    page: 7
+    x: 54.0
+    y: 119.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_backup:
+    page: 7
+    x: 297.0
+    y: 119.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_pre_possession:
+    page: 7
+    x: 54.0
+    y: 131.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_va_fha:
+    page: 7
+    x: 297.0
+    y: 131.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_post_possession:
+    page: 7
+    x: 54.0
+    y: 142.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_fha_hud:
+    page: 7
+    x: 297.0
+    y: 142.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_other:
+    page: 7
+    x: 54.0
+    y: 154.3
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  attach_other_text:
+    page: 7
+    x: 96
+    y: 161.8
+    font_size: 8
+    max_width: 350
+    type: text
+    required: false
+  buyer_sign_day:
+    page: 7
+    x: 118
+    y: 284.4
+    font_size: 8
+    max_width: 24
+    type: text
+    required: false
+  buyer_sign_month:
+    page: 7
+    x: 179
+    y: 284.4
+    font_size: 8
+    max_width: 88
+    type: text
+    required: false
+  buyer_sign_year:
+    page: 7
+    x: 277
+    y: 284.4
+    font_size: 8
+    max_width: 36
+    type: text
+    required: false
+  buyer_sign_time:
+    page: 7
+    x: 332
+    y: 284.4
+    font_size: 8
+    max_width: 56
+    type: text
+    required: false
+  buyer_sign_am:
+    page: 7
+    x: 394.1
+    y: 276.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  buyer_sign_pm:
+    page: 7
+    x: 429.1
+    y: 276.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  buyer_phone:
+    page: 7
+    x: 86
+    y: 318.8
+    font_size: 8
+    max_width: 214
+    type: text
+    required: false
+  buyer_phone_2:
+    page: 7
+    x: 351
+    y: 318.8
+    font_size: 8
+    max_width: 218
+    type: text
+    required: false
+signatures:
+- id: buyer_1_signature
+  role: Buyer
+  kind: signature
+  page: 7
+  x: 92
+  y: 288
+  w: 216
+  h: 18
+  required: true
+  when: send
+- id: buyer_2_signature
+  role: Buyer2
+  kind: signature
+  page: 7
+  x: 356
+  y: 288
+  w: 216
+  h: 18
+  required: false
+  when: send
+- id: seller_1_signature
+  role: Seller
+  kind: signature
+  page: 7
+  x: 94
+  y: 386
+  w: 214
+  h: 18
+  required: true
+  when: later
+- id: seller_2_signature
+  role: Seller2
+  kind: signature
+  page: 7
+  x: 358
+  y: 386
+  w: 214
+  h: 18
+  required: false
+  when: later
+- id: seller_counter_1
+  role: Seller
+  kind: signature
+  page: 7
+  x: 94
+  y: 486
+  w: 214
+  h: 17
+  required: false
+  when: later
+- id: seller_reject_1
+  role: Seller
+  kind: signature
+  page: 7
+  x: 94
+  y: 576
+  w: 214
+  h: 25
+  required: false
+  when: later
+- id: seller_backup_1
+  role: Seller
+  kind: signature
+  page: 7
+  x: 94
+  y: 666
+  w: 214
+  h: 17
+  required: false
+  when: later

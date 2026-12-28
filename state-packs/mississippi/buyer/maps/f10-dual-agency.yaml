@@ -1,0 +1,128 @@
+form_id: f10-dual-agency
+pages: 1
+page_width: 612
+page_height: 792
+origin: top-left
+units: pt
+fields:
+  seller_name:
+    page: 1
+    x: 100
+    y: 150.4
+    font_size: 9
+    max_width: 460
+    type: text
+    required: false
+  buyer_name:
+    page: 1
+    x: 100
+    y: 167.7
+    font_size: 9
+    max_width: 460
+    type: text
+    required: true
+  property:
+    page: 1
+    x: 110
+    y: 184.7
+    font_size: 9
+    max_width: 450
+    type: text
+    required: true
+  offer_day:
+    page: 1
+    x: 52
+    y: 217.4
+    font_size: 8
+    max_width: 98
+    type: text
+    required: false
+  offer_month_year:
+    page: 1
+    x: 164
+    y: 217.4
+    font_size: 8
+    max_width: 50
+    type: text
+    required: false
+  brokerage_name:
+    page: 1
+    x: 52
+    y: 505.4
+    font_size: 8
+    max_width: 164
+    type: text
+    required: true
+  licensee_name:
+    page: 1
+    x: 246
+    y: 505.4
+    font_size: 8
+    max_width: 154
+    type: text
+    required: true
+  licensee_name_2:
+    page: 1
+    x: 412
+    y: 505.4
+    font_size: 8
+    max_width: 152
+    type: text
+    required: false
+  seller_print:
+    page: 1
+    x: 254
+    y: 565.4
+    font_size: 8
+    max_width: 308
+    type: text
+    required: false
+  buyer_print:
+    page: 1
+    x: 254
+    y: 599.7
+    font_size: 8
+    max_width: 308
+    type: text
+    required: true
+signatures:
+- id: seller_1_signature
+  role: Seller
+  kind: signature
+  page: 1
+  x: 190
+  y: 539
+  w: 188
+  h: 18
+  required: true
+  when: later
+- id: seller_1_date
+  role: Seller
+  kind: date
+  page: 1
+  x: 80
+  y: 542
+  w: 70
+  h: 14
+  required: true
+  when: later
+- id: buyer_1_signature
+  role: Buyer
+  kind: signature
+  page: 1
+  x: 190
+  y: 573
+  w: 188
+  h: 18
+  required: true
+  when: send
+- id: buyer_1_date
+  role: Buyer
+  kind: date
+  page: 1
+  x: 80
+  y: 576
+  w: 70
+  h: 14
+  required: true
+  when: send

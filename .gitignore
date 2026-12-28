@@ -1,0 +1,33 @@
+# Blank state and brokerage forms are member-only / copyrighted.
+# Never commit the PDFs. Agents drop their own copies into templates/.
+templates/**/*.pdf
+templates/**/*.PDF
+uploads/
+**/*.pdf
+!tests/fixtures/.gitkeep
+
+# Filled transaction files stay local.
+transactions/**
+!transactions/.gitkeep
+!transactions/README.md
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+docusign_private_key*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Local render output
+/tmp-renders/
+.coverage

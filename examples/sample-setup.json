@@ -1,0 +1,17 @@
+{
+  "agent_name": "Alex Agent",
+  "agent_license": "MS-00000",
+  "agent_phone": "601-555-0140",
+  "agent_email": "alex.agent@example.com",
+  "state": "Mississippi",
+  "brokerage_name": "Sample Brokerage",
+  "brokerage_address": "100 Capitol Street, Jackson, MS 39201",
+  "brokerage_license": "MS-B-00000",
+  "brokerage_phone": "601-555-0199",
+  "compensation_percent": "3",
+  "signature_platform": "docuseal",
+  "compliance_destination": "Dotloop loop email",
+  "dotloop_email": "loop@example.com",
+  "required_forms_notes": "Initial offer uses the contract plus any conditional forms the agent confirms. Brokerage intake sheet is required at buyer signup once it has been mapped.",
+  "preferences": "Earnest money held by the buyer broker unless a third party is named. Offer expires at 5:00 PM."
+}

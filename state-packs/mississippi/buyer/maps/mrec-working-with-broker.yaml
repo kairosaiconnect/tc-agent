@@ -1,0 +1,104 @@
+form_id: mrec-working-with-broker
+pages: 1
+page_width: 612
+page_height: 792
+origin: top-left
+units: pt
+fields:
+  client_seller:
+    page: 1
+    x: 49.3
+    y: 598.5
+    font_size: 8
+    max_width: 8
+    type: checkbox
+    checkbox_size: 8
+    required: false
+  client_buyer:
+    page: 1
+    x: 49.3
+    y: 609.6
+    font_size: 8
+    max_width: 8
+    type: checkbox
+    checkbox_size: 8
+    required: true
+  customer:
+    page: 1
+    x: 402.2
+    y: 609.6
+    font_size: 8
+    max_width: 8
+    type: checkbox
+    checkbox_size: 8
+    required: false
+  client_dual:
+    page: 1
+    x: 49.3
+    y: 620.5
+    font_size: 8
+    max_width: 8
+    type: checkbox
+    checkbox_size: 8
+    required: false
+signatures:
+- id: client_1_signature
+  role: Buyer
+  kind: signature
+  page: 1
+  x: 44
+  y: 660
+  w: 128
+  h: 18
+  required: true
+  when: send
+- id: client_1_date
+  role: Buyer
+  kind: date
+  page: 1
+  x: 176
+  y: 662
+  w: 34
+  h: 14
+  required: true
+  when: send
+- id: licensee_signature
+  role: Licensee
+  kind: signature
+  page: 1
+  x: 222
+  y: 660
+  w: 128
+  h: 18
+  required: true
+  when: send
+- id: licensee_date
+  role: Licensee
+  kind: date
+  page: 1
+  x: 356
+  y: 662
+  w: 32
+  h: 14
+  required: true
+  when: send
+- id: client_2_signature
+  role: Buyer2
+  kind: signature
+  page: 1
+  x: 44
+  y: 691
+  w: 128
+  h: 18
+  required: false
+  when: send
+- id: client_2_date
+  role: Buyer2
+  kind: date
+  page: 1
+  x: 176
+  y: 693
+  w: 34
+  h: 14
+  required: false
+  when: send

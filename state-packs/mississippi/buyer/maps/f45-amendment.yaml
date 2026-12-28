@@ -1,0 +1,331 @@
+form_id: f45-amendment
+pages: 3
+page_width: 612
+page_height: 792
+origin: top-left
+units: pt
+fields:
+  amendment_number:
+    page: 1
+    x: 286
+    y: 59.7
+    font_size: 8
+    max_width: 30
+    type: text
+    required: true
+  contract_date:
+    page: 1
+    x: 56
+    y: 167.0
+    font_size: 8
+    max_width: 116
+    type: text
+    required: false
+  city:
+    page: 1
+    x: 385
+    y: 167.0
+    font_size: 8
+    max_width: 182
+    type: text
+    required: false
+  county:
+    page: 1
+    x: 99
+    y: 178.5
+    font_size: 8
+    max_width: 118
+    type: text
+    required: false
+  legal_1:
+    page: 1
+    x: 56
+    y: 190.0
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  legal_2:
+    page: 1
+    x: 56
+    y: 201.5
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  street_address:
+    page: 1
+    x: 56
+    y: 213.1
+    font_size: 8
+    max_width: 200
+    type: text
+    required: true
+  city_town:
+    page: 1
+    x: 268
+    y: 213.1
+    font_size: 8
+    max_width: 170
+    type: text
+    required: false
+  zip:
+    page: 1
+    x: 468
+    y: 213.1
+    font_size: 8
+    max_width: 96
+    type: text
+    required: false
+  earnest_checked:
+    page: 1
+    x: 54.0
+    y: 396.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  earnest_amount:
+    page: 1
+    x: 250
+    y: 404.2
+    font_size: 8
+    max_width: 88
+    type: money
+    required: false
+  buyer_checked:
+    page: 1
+    x: 54.0
+    y: 279.2
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  buyer_amended:
+    page: 1
+    x: 176
+    y: 286.8
+    font_size: 8
+    max_width: 394
+    type: text
+    required: false
+  seller_checked:
+    page: 1
+    x: 54.0
+    y: 302.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  seller_amended:
+    page: 1
+    x: 175
+    y: 310.3
+    font_size: 8
+    max_width: 394
+    type: text
+    required: false
+  address_checked:
+    page: 1
+    x: 54.0
+    y: 326.2
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  address_amended:
+    page: 1
+    x: 221
+    y: 333.7
+    font_size: 8
+    max_width: 348
+    type: text
+    required: false
+  price_checked:
+    page: 1
+    x: 54.0
+    y: 373.2
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  price_amount:
+    page: 1
+    x: 218
+    y: 380.7
+    font_size: 8
+    max_width: 84
+    type: money
+    required: false
+  closing_checked:
+    page: 1
+    x: 54.0
+    y: 650.0
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  closing_day:
+    page: 1
+    x: 295
+    y: 661.2
+    font_size: 8
+    max_width: 44
+    type: text
+    required: false
+  closing_month:
+    page: 1
+    x: 374
+    y: 661.2
+    font_size: 8
+    max_width: 130
+    type: text
+    required: false
+  closing_year:
+    page: 1
+    x: 516
+    y: 661.2
+    font_size: 8
+    max_width: 52
+    type: text
+    required: false
+  other_checked:
+    page: 3
+    x: 54.0
+    y: 108.8
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  other_1:
+    page: 3
+    x: 134
+    y: 116.3
+    font_size: 8
+    max_width: 436
+    type: text
+    required: false
+  other_2:
+    page: 3
+    x: 56
+    y: 127.9
+    font_size: 8
+    max_width: 514
+    type: text
+    required: false
+  other_3:
+    page: 3
+    x: 56
+    y: 139.3
+    font_size: 8
+    max_width: 514
+    type: text
+    required: false
+  other_4:
+    page: 3
+    x: 56
+    y: 150.8
+    font_size: 8
+    max_width: 514
+    type: text
+    required: false
+  other_5:
+    page: 3
+    x: 56
+    y: 162.3
+    font_size: 8
+    max_width: 514
+    type: text
+    required: false
+  sign_day:
+    page: 3
+    x: 118
+    y: 270.3
+    font_size: 8
+    max_width: 24
+    type: text
+    required: false
+  sign_month:
+    page: 3
+    x: 179
+    y: 270.3
+    font_size: 8
+    max_width: 88
+    type: text
+    required: false
+  sign_year:
+    page: 3
+    x: 277
+    y: 270.3
+    font_size: 8
+    max_width: 36
+    type: text
+    required: false
+signatures:
+- id: seller_1_signature
+  role: Seller
+  kind: signature
+  page: 3
+  x: 94
+  y: 276
+  w: 208
+  h: 16
+  required: true
+  when: later
+- id: seller_1_date
+  role: Seller
+  kind: date
+  page: 3
+  x: 110
+  y: 298
+  w: 190
+  h: 14
+  required: true
+  when: later
+- id: buyer_1_signature
+  role: Buyer
+  kind: signature
+  page: 3
+  x: 92
+  y: 317
+  w: 210
+  h: 16
+  required: true
+  when: send
+- id: buyer_1_date
+  role: Buyer
+  kind: date
+  page: 3
+  x: 110
+  y: 339
+  w: 190
+  h: 14
+  required: true
+  when: send
+- id: buyer_2_signature
+  role: Buyer2
+  kind: signature
+  page: 3
+  x: 356
+  y: 317
+  w: 216
+  h: 16
+  required: false
+  when: send
+- id: buyer_2_date
+  role: Buyer2
+  kind: date
+  page: 3
+  x: 374
+  y: 339
+  w: 190
+  h: 14
+  required: false
+  when: send

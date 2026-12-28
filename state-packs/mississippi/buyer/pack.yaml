@@ -1,0 +1,93 @@
+# Mississippi buyer-side form catalog.
+# Field maps contain coordinates only. Blank PDFs are member-only and are never
+# committed. Drop your licensed blanks into templates/buyer/ using the template
+# filename below (aliases are accepted).
+state: mississippi
+side: buyer
+forms:
+  f1-contract:
+    title: Contract for the Sale and Purchase of Real Estate
+    template: f1-contract.pdf
+    aliases:
+      - F1.pdf
+      - MAR-F1-Contract-Sale-Purchase.pdf
+    map: state-packs/mississippi/buyer/maps/f1-contract.yaml
+    side: buyer
+  f14-counter:
+    title: Counter Offer
+    template: f14-counter.pdf
+    aliases:
+      - F14.pdf
+      - MAR-F14-Counter-Offer-Buyer.pdf
+    map: state-packs/mississippi/buyer/maps/f14-counter.yaml
+    side: buyer
+  f27-buyer-disclosure:
+    title: Buyer Disclosure and Waiver
+    template: f27-buyer-disclosure.pdf
+    aliases:
+      - F27.pdf
+      - MAR-F27-Buyer-Disclosure-Waiver.pdf
+    map: state-packs/mississippi/buyer/maps/f27-buyer-disclosure.yaml
+    side: buyer
+  f10-dual-agency:
+    title: Dual Agency Confirmation
+    template: f10-dual-agency.pdf
+    aliases:
+      - F10.pdf
+      - MAR-F10-Dual-Agency-Confirmation.pdf
+    map: state-packs/mississippi/buyer/maps/f10-dual-agency.yaml
+    side: buyer
+  mrec-working-with-broker:
+    title: Working with a Real Estate Broker
+    template: mrec-working-with-broker.pdf
+    aliases:
+      - MREC-Working-with-Broker-Buyer.pdf
+      - MREC.pdf
+    map: state-packs/mississippi/buyer/maps/mrec-working-with-broker.yaml
+    side: buyer
+  f8a-exclusive-buyer-agency:
+    title: Exclusive Buyer Agency Agreement
+    template: f8a-exclusive-buyer-agency.pdf
+    aliases:
+      - F8A.pdf
+      - MAR-F8A-Exclusive-Buyer-Agency.pdf
+    map: state-packs/mississippi/buyer/maps/f8a-exclusive-buyer-agency.yaml
+    side: buyer
+  f45-amendment:
+    title: Amendment to Contract
+    template: f45-amendment.pdf
+    aliases:
+      - F45.pdf
+      - MAR-F45-Amendment-to-Contract.pdf
+    map: state-packs/mississippi/buyer/maps/f45-amendment.yaml
+    side: buyer
+  f48-earnest-escrow:
+    title: Earnest Money Escrow Agreement/Addendum
+    template: f48-earnest-escrow.pdf
+    aliases:
+      - F48.pdf
+      - MAR-F48-Earnest-Money-Escrow-Addendum.pdf
+    map: state-packs/mississippi/buyer/maps/f48-earnest-escrow.yaml
+    side: buyer
+  f50a-buyer-agency-amendment:
+    title: Amendment to Exclusive Buyer Agency Agreement
+    template: f50a-buyer-agency-amendment.pdf
+    aliases:
+      - F50A.pdf
+      - MAR-F50A-Amendment-Buyer-Agency.pdf
+    map: state-packs/mississippi/buyer/maps/f50a-buyer-agency-amendment.yaml
+    side: buyer
+  blank-addendum:
+    title: Blank Addendum
+    template: blank-addendum.pdf
+    aliases:
+      - MAR-Blank-Addendum.pdf
+      - addendum.pdf
+    map: state-packs/mississippi/buyer/maps/blank-addendum.yaml
+    side: buyer
+  lead-paint-disclosure:
+    title: Lead-Based Paint Disclosure
+    template: lead-paint-disclosure.pdf
+    unavailable: true
+    note: Not in the starter pack. If the property was built before 1978, add the blank PDF and a field map, then point this catalog entry at them. Do not send an offer for a pre-1978 property without the disclosure your broker requires.
+    side: buyer

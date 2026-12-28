@@ -1,0 +1,11 @@
+# Register brokerage-private forms here after you drop the blank PDF into
+# templates/brokerage/ and build a field map. See docs/brokerage-forms.md.
+#
+# Example (do not uncomment until the PDF and map exist):
+# forms:
+#   brokerage-buyer-checklist:
+#     title: Brokerage buyer file checklist
+#     template: brokerage-buyer-checklist.pdf
+#     map: state-packs/brokerage/maps/brokerage-buyer-checklist.yaml
+#     side: brokerage
+forms: {}

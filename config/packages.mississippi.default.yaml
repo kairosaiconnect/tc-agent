@@ -1,0 +1,78 @@
+# Sensible Mississippi buyer-side default.
+# This is a starting point, not a complete list of every form an agent might use.
+# Copy is also shipped as config/packages.yaml. Edit packages.yaml for your brokerage.
+# requirement: required | conditional | optional
+# Conditional forms are not filled until the agent confirms the condition.
+packages:
+  buyer_agency_signup:
+    label: Buyer agency signup
+    forms:
+      - id: mrec-working-with-broker
+        requirement: required
+      - id: f8a-exclusive-buyer-agency
+        requirement: required
+      - id: f27-buyer-disclosure
+        requirement: optional
+        note: Include when the buyer disclosure is signed at agency signup rather than with the offer.
+
+  initial_offer:
+    label: Initial offer
+    forms:
+      - id: f1-contract
+        requirement: required
+      - id: f27-buyer-disclosure
+        requirement: conditional
+        condition_key: buyer_disclosure_needed
+        condition: Buyer disclosure has not already been signed for this property
+      - id: mrec-working-with-broker
+        requirement: conditional
+        condition_key: agency_disclosure_needed
+        condition: Working with a Real Estate Broker disclosure has not already been signed
+      - id: f10-dual-agency
+        requirement: conditional
+        condition_key: dual_agency
+        condition: Dual agency
+      - id: f48-earnest-escrow
+        requirement: conditional
+        condition_key: third_party_escrow
+        condition: Third-party escrow holds earnest money
+      - id: lead-paint-disclosure
+        requirement: conditional
+        condition_key: built_before_1978
+        condition: Property built before 1978
+      - id: blank-addendum
+        requirement: optional
+        note: Use when special terms do not fit on the contract.
+
+  counter:
+    label: Counteroffer
+    forms:
+      - id: f14-counter
+        requirement: required
+      - id: blank-addendum
+        requirement: optional
+
+  amendment:
+    label: Contract amendment
+    forms:
+      - id: f45-amendment
+        requirement: required
+      - id: blank-addendum
+        requirement: optional
+
+  earnest_money:
+    label: Earnest money
+    forms:
+      - id: f48-earnest-escrow
+        requirement: conditional
+        condition_key: third_party_escrow
+        condition: Third-party escrow holds earnest money
+      - id: f1-contract
+        requirement: optional
+        note: Include only when the earnest-money election on the contract itself must be updated.
+
+  buyer_agency_amendment:
+    label: Buyer agency amendment
+    forms:
+      - id: f50a-buyer-agency-amendment
+        requirement: required

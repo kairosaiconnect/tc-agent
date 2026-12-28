@@ -1,0 +1,168 @@
+form_id: f50a-buyer-agency-amendment
+pages: 2
+page_width: 612
+page_height: 792
+origin: top-left
+units: pt
+fields:
+  amendment_number:
+    page: 1
+    x: 290
+    y: 59.7
+    font_size: 8
+    max_width: 32
+    type: text
+    required: true
+  buyer_name:
+    page: 1
+    x: 56
+    y: 167.0
+    font_size: 8
+    max_width: 370
+    type: text
+    required: true
+  broker_name:
+    page: 1
+    x: 56
+    y: 178.5
+    font_size: 8
+    max_width: 360
+    type: text
+    required: true
+  agreement_date:
+    page: 1
+    x: 80
+    y: 190.0
+    font_size: 8
+    max_width: 128
+    type: text
+    required: false
+  property_checked:
+    page: 1
+    x: 184.3
+    y: 206.0
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  property:
+    page: 1
+    x: 430
+    y: 213.5
+    font_size: 8
+    max_width: 140
+    type: text
+    required: false
+  property_2:
+    page: 1
+    x: 56
+    y: 225.1
+    font_size: 8
+    max_width: 510
+    type: text
+    required: false
+  other_checked:
+    page: 2
+    x: 54.0
+    y: 188.7
+    font_size: 8
+    max_width: 9
+    type: checkbox
+    checkbox_size: 9
+    required: false
+  other_1:
+    page: 2
+    x: 164
+    y: 196.3
+    font_size: 8
+    max_width: 406
+    type: text
+    required: false
+  sign_day:
+    page: 2
+    x: 118
+    y: 317.9
+    font_size: 8
+    max_width: 24
+    type: text
+    required: false
+  sign_month:
+    page: 2
+    x: 179
+    y: 317.9
+    font_size: 8
+    max_width: 118
+    type: text
+    required: false
+  sign_year:
+    page: 2
+    x: 308
+    y: 317.9
+    font_size: 8
+    max_width: 56
+    type: text
+    required: false
+  buyer_print:
+    page: 2
+    x: 107
+    y: 370.5
+    font_size: 8
+    max_width: 194
+    type: text
+    required: true
+  buyer_print_2:
+    page: 2
+    x: 372
+    y: 370.5
+    font_size: 8
+    max_width: 198
+    type: text
+    required: false
+  broker_firm:
+    page: 2
+    x: 161
+    y: 396.9
+    font_size: 8
+    max_width: 408
+    type: text
+    required: true
+  broker_print:
+    page: 2
+    x: 107
+    y: 458.0
+    font_size: 8
+    max_width: 460
+    type: text
+    required: true
+signatures:
+- id: buyer_1_signature
+  role: Buyer
+  kind: signature
+  page: 2
+  x: 94
+  y: 330
+  w: 208
+  h: 16
+  required: true
+  when: send
+- id: buyer_2_signature
+  role: Buyer2
+  kind: signature
+  page: 2
+  x: 358
+  y: 330
+  w: 214
+  h: 16
+  required: false
+  when: send
+- id: broker_signature
+  role: Licensee
+  kind: signature
+  page: 2
+  x: 54
+  y: 403
+  w: 294
+  h: 22
+  required: true
+  when: send

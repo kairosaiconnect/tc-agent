@@ -1,0 +1,6 @@
+# Listing-side forms are not mapped in v1.
+# Add blanks to templates/listing/, build field maps with the grid helper,
+# and register each form here. See docs/mapping-new-forms.md.
+state: mississippi
+side: listing
+forms: {}

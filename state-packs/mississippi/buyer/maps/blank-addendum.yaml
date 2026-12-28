@@ -1,0 +1,208 @@
+form_id: blank-addendum
+pages: 1
+page_width: 612
+page_height: 792
+origin: top-left
+units: pt
+fields:
+  addendum_number:
+    page: 1
+    x: 312
+    y: 73.5
+    font_size: 9
+    max_width: 78
+    type: text
+    required: true
+  contract_date:
+    page: 1
+    x: 178
+    y: 166.1
+    font_size: 8
+    max_width: 130
+    type: text
+    required: false
+  seller_name:
+    page: 1
+    x: 38
+    y: 182.1
+    font_size: 9
+    max_width: 400
+    type: text
+    required: false
+  buyer_name:
+    page: 1
+    x: 38
+    y: 197.9
+    font_size: 9
+    max_width: 380
+    type: text
+    required: true
+  property_address:
+    page: 1
+    x: 86
+    y: 213.8
+    font_size: 9
+    max_width: 484
+    type: text
+    required: true
+  body_1:
+    page: 1
+    x: 40
+    y: 240.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: true
+  body_2:
+    page: 1
+    x: 40
+    y: 256.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_3:
+    page: 1
+    x: 40
+    y: 272.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_4:
+    page: 1
+    x: 40
+    y: 288.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_5:
+    page: 1
+    x: 40
+    y: 304.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_6:
+    page: 1
+    x: 40
+    y: 320.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_7:
+    page: 1
+    x: 40
+    y: 336.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_8:
+    page: 1
+    x: 40
+    y: 352.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_9:
+    page: 1
+    x: 40
+    y: 368.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_10:
+    page: 1
+    x: 40
+    y: 384.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_11:
+    page: 1
+    x: 40
+    y: 400.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_12:
+    page: 1
+    x: 40
+    y: 416.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_13:
+    page: 1
+    x: 40
+    y: 432.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_14:
+    page: 1
+    x: 40
+    y: 448.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+  body_15:
+    page: 1
+    x: 40
+    y: 464.0
+    font_size: 9
+    max_width: 530
+    type: text
+    required: false
+signatures:
+- id: buyer_1_signature
+  role: Buyer
+  kind: signature
+  page: 1
+  x: 126
+  y: 603
+  w: 180
+  h: 22
+  required: true
+  when: send
+- id: seller_1_signature
+  role: Seller
+  kind: signature
+  page: 1
+  x: 400
+  y: 603
+  w: 174
+  h: 22
+  required: true
+  when: later
+- id: buyer_2_signature
+  role: Buyer2
+  kind: signature
+  page: 1
+  x: 126
+  y: 629
+  w: 180
+  h: 22
+  required: false
+  when: send
+- id: seller_2_signature
+  role: Seller2
+  kind: signature
+  page: 1
+  x: 400
+  y: 629
+  w: 174
+  h: 22
+  required: false
+  when: later

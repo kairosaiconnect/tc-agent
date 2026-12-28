@@ -1,0 +1,22 @@
+# Filled by the setup interview on first run, or edited by hand.
+# The TC agent reads this file on every run.
+setup_complete: false
+state: mississippi
+agent:
+  name: ""
+  license: ""
+  phone: ""
+  email: ""
+  compensation_percent: ""
+brokerage:
+  name: ""
+  address: ""
+  license: ""
+  phone: ""
+signature_platform: none
+compliance:
+  destination: ""
+  dotloop_email: ""
+preferences:
+  notes: ""
+  required_forms_notes: ""

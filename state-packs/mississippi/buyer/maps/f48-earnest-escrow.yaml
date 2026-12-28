@@ -1,0 +1,144 @@
+form_id: f48-earnest-escrow
+pages: 2
+page_width: 612
+page_height: 792
+origin: top-left
+units: pt
+fields:
+  day:
+    page: 1
+    x: 211
+    y: 155.4
+    font_size: 8
+    max_width: 64
+    type: text
+    required: false
+  month:
+    page: 1
+    x: 311
+    y: 155.4
+    font_size: 8
+    max_width: 130
+    type: text
+    required: false
+  year:
+    page: 1
+    x: 452
+    y: 155.4
+    font_size: 8
+    max_width: 52
+    type: text
+    required: false
+  buyer_name:
+    page: 1
+    x: 56
+    y: 167.0
+    font_size: 9
+    max_width: 312
+    type: text
+    required: true
+  responsible_broker:
+    page: 1
+    x: 56
+    y: 178.5
+    font_size: 9
+    max_width: 398
+    type: text
+    required: true
+  escrow_agent:
+    page: 1
+    x: 56
+    y: 190.0
+    font_size: 9
+    max_width: 312
+    type: text
+    required: true
+  contract_date:
+    page: 1
+    x: 459
+    y: 213.5
+    font_size: 8
+    max_width: 110
+    type: text
+    required: false
+  property:
+    page: 1
+    x: 300
+    y: 225.0
+    font_size: 8
+    max_width: 268
+    type: text
+    required: true
+  property_2:
+    page: 1
+    x: 56
+    y: 236.4
+    font_size: 8
+    max_width: 200
+    type: text
+    required: false
+  earnest_amount:
+    page: 1
+    x: 402
+    y: 271.5
+    font_size: 8
+    max_width: 80
+    type: money
+    required: true
+  seller_print:
+    page: 2
+    x: 58
+    y: 346.0
+    font_size: 8
+    max_width: 220
+    type: text
+    required: false
+  buyer_print:
+    page: 2
+    x: 328
+    y: 346.0
+    font_size: 8
+    max_width: 230
+    type: text
+    required: false
+signatures:
+- id: seller_signature
+  role: Seller
+  kind: signature
+  page: 2
+  x: 56
+  y: 307
+  w: 230
+  h: 20
+  required: true
+  when: later
+- id: buyer_signature
+  role: Buyer
+  kind: signature
+  page: 2
+  x: 326
+  y: 307
+  w: 246
+  h: 20
+  required: true
+  when: send
+- id: broker_signature
+  role: Licensee
+  kind: signature
+  page: 2
+  x: 56
+  y: 390
+  w: 230
+  h: 20
+  required: true
+  when: send
+- id: escrow_signature
+  role: Escrow
+  kind: signature
+  page: 2
+  x: 326
+  y: 390
+  w: 246
+  h: 20
+  required: true
+  when: later

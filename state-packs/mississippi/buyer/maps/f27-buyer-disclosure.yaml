@@ -1,0 +1,96 @@
+form_id: f27-buyer-disclosure
+pages: 3
+page_width: 612
+page_height: 792
+origin: top-left
+units: pt
+fields:
+  broker_name:
+    page: 1
+    x: 256
+    y: 155.5
+    font_size: 9
+    max_width: 266
+    type: text
+    required: true
+  agent_name:
+    page: 1
+    x: 96
+    y: 167.0
+    font_size: 9
+    max_width: 184
+    type: text
+    required: true
+  buyer_name:
+    page: 1
+    x: 340
+    y: 167.0
+    font_size: 9
+    max_width: 230
+    type: text
+    required: true
+  buyer_name_2:
+    page: 1
+    x: 56
+    y: 178.5
+    font_size: 9
+    max_width: 174
+    type: text
+    required: false
+  property_address:
+    page: 1
+    x: 136
+    y: 190.0
+    font_size: 9
+    max_width: 434
+    type: text
+    required: true
+  property_address_2:
+    page: 1
+    x: 56
+    y: 201.5
+    font_size: 9
+    max_width: 446
+    type: text
+    required: false
+signatures:
+- id: buyer_1_signature
+  role: Buyer
+  kind: signature
+  page: 3
+  x: 124
+  y: 668
+  w: 270
+  h: 16
+  required: true
+  when: send
+- id: buyer_1_date
+  role: Buyer
+  kind: date
+  page: 3
+  x: 432
+  y: 668
+  w: 140
+  h: 16
+  required: true
+  when: send
+- id: buyer_2_signature
+  role: Buyer2
+  kind: signature
+  page: 3
+  x: 124
+  y: 689
+  w: 270
+  h: 16
+  required: false
+  when: send
+- id: buyer_2_date
+  role: Buyer2
+  kind: date
+  page: 3
+  x: 432
+  y: 689
+  w: 140
+  h: 16
+  required: false
+  when: send
