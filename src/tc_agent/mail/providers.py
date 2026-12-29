@@ -67,7 +67,13 @@ class ImapInbox:
         client = imaplib.IMAP4_SSL(host)
         try:
             client.login(user, password)
-            client.select(mailbox)
+            status, detail = client.select(mailbox)
+            if status != "OK":
+                reason = _imap_detail(detail)
+                raise RuntimeError(
+                    f"Could not select IMAP mailbox {mailbox!r} ({status}{': ' + reason if reason else ''}). "
+                    "Check IMAP_MAILBOX and that the account can open that folder."
+                )
             _, data = client.search(None, "ALL")
             ids = (data[0] or b"").split()[-limit:]
             messages = []
@@ -112,6 +118,64 @@ class SmtpSender:
             smtp.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
             smtp.send_message(mail)
         return {"dry_run": False, "sent": True, "to": message["to"]}
+
+
+def _imap_detail(detail: Any) -> str:
+    if not detail:
+        return ""
+    first = detail[0] if isinstance(detail, (list, tuple)) else detail
+    if isinstance(first, bytes):
+        return first.decode("utf-8", errors="replace")
+    return str(first)
+
+
+class AgentMailSender:
+    name = "agentmail"
+
+    def configured(self) -> bool:
+        return bool(os.environ.get("AGENTMAIL_API_KEY", "").strip() and os.environ.get("AGENTMAIL_INBOX_ID", "").strip())
+
+    def send(self, message: dict[str, Any], dest_dir: Path) -> dict[str, Any]:
+        if not self.configured():
+            return DryRunSender().send(message, dest_dir)
+        attachments = []
+        for path in message.get("attachments") or []:
+            file_path = Path(path)
+            if not file_path.is_file():
+                raise FileNotFoundError(f"Handoff attachment is missing: {file_path}")
+            attachments.append(
+                {
+                    "filename": file_path.name,
+                    "content_type": "application/pdf",
+                    "content_disposition": "attachment",
+                    "content": base64.b64encode(file_path.read_bytes()).decode("ascii"),
+                }
+            )
+        inbox_id = parse.quote(os.environ["AGENTMAIL_INBOX_ID"].strip(), safe="")
+        payload: dict[str, Any] = {
+            "to": message["to"],
+            "subject": message.get("subject") or "",
+            "text": message.get("body") or "",
+        }
+        if attachments:
+            payload["attachments"] = attachments
+        result = http_json(
+            "POST",
+            f"https://api.agentmail.to/v0/inboxes/{inbox_id}/messages/send",
+            headers={
+                "Authorization": f"Bearer {os.environ['AGENTMAIL_API_KEY'].strip()}",
+                "Accept": "application/json",
+            },
+            payload=payload,
+        )
+        return {
+            "dry_run": False,
+            "sent": True,
+            "provider": "agentmail",
+            "id": result.get("message_id"),
+            "thread_id": result.get("thread_id"),
+            "to": message["to"],
+        }
 
 
 class GmailInbox:
@@ -244,8 +308,13 @@ def get_inbox(provider: str | None = None):
 
 def get_sender(provider: str | None = None):
     name = (os.environ.get("EMAIL_PROVIDER") or provider or "dry-run").strip().lower()
+    agentmail = AgentMailSender()
+    # AgentMail is the send path when its key and inbox are set, including hosts that block SMTP.
+    # An explicit Gmail provider still sends through Gmail.
+    if agentmail.configured() and name != "gmail":
+        return agentmail
     if name == "gmail":
         return GmailSender()
-    if name in {"imap", "smtp"}:
+    if name in {"imap", "smtp", "agentmail"}:
         return SmtpSender()
     return DryRunSender()

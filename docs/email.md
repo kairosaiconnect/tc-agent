@@ -19,6 +19,8 @@ python3 -m tc_agent send-handoff transactions/<address>
 
 `send-handoff` refuses to run unless the draft status is `approved`. After a live send, the deal Status becomes `Sent to Listing Agent`. Without email keys, or with `--dry-run`, the command writes the draft and does not send.
 
+Some hosts block outbound SMTP. When `AGENTMAIL_API_KEY` and `AGENTMAIL_INBOX_ID` are both set, `send-handoff` sends the approved email and its PDF attachments through the AgentMail API at `https://api.agentmail.to/v0/inboxes/{inbox_id}/messages/send` instead of SMTP. The approval check still runs first. Set `EMAIL_PROVIDER=gmail` only when the send should use Gmail even if the AgentMail variables are present.
+
 ## Inbox monitoring
 
 `check-inbox` reads recent messages, matches a deal by property address in the subject or body, downloads attachments, and:
@@ -34,7 +36,7 @@ Providers:
 
 - `dry-run` — default. Returns no messages.
 - `gmail` — Gmail API with `GMAIL_ACCESS_TOKEN`.
-- `imap` — `IMAP_HOST`, `IMAP_USER`, and `IMAP_PASSWORD` to read mail. Sending uses `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASSWORD`.
+- `imap` — `IMAP_HOST`, `IMAP_USER`, and `IMAP_PASSWORD` to read mail. `IMAP_MAILBOX` defaults to `INBOX`. If that mailbox cannot be selected, the check stops with an error instead of searching an unopened folder. Sending uses `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASSWORD`, unless the AgentMail variables above are set.
 
 Set `email.provider` in `config/brokerage.yaml` or `EMAIL_PROVIDER` in the environment.
 
