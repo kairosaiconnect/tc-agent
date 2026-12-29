@@ -1,8 +1,8 @@
 # E-sign
 
-Two providers are included. Both send only signature, initial, and date fields. The rest of the form is already filled.
+DocuSign is the only e-signature provider. It sends only signature, initial, and date fields. The rest of the form is already filled.
 
-Keys come from the environment. Never put them in the repo.
+Keys come from the environment or `.env`. Never put them in the repo. Setup steps are in `docs/docusign.md`.
 
 ## Approval gate
 
@@ -12,21 +12,15 @@ Keys come from the environment. Never put them in the repo.
 python3 -m tc_agent approve transactions/<address> --by "Agent Name"
 ```
 
-## DocuSeal
+## Envelope
 
-Set `DOCUSEAL_API_KEY`. Optional: `DOCUSEAL_BASE_URL` (default `https://api.docuseal.com`).
+The provider creates one envelope for the package. `docusign_document_mode` in `config/brokerage.yaml` is `separate` or `merged`.
 
-The provider posts the filled PDFs to `/submissions/pdf`. Field-map boxes are in PDF points. DocuSeal areas are fractions of the page from 0 to 1, origin top-left, so the provider converts them.
+Tabs are `signHere`, `initialHere`, and `dateSigned`. Positions are PDF points from the top-left. A spot may also carry anchor text.
 
-Without a key, or with `--dry-run`, the command writes the request preview and does not call the API. The preview omits the PDF bytes.
+Buyer routing order defaults to 1. Co-buyer (`Buyer2`) defaults to 2.
 
-## DocuSign
-
-Set `DOCUSIGN_ACCESS_TOKEN` and `DOCUSIGN_ACCOUNT_ID`. The default base URL is the developer sandbox, `https://demo.docusign.net/restapi`.
-
-The envelope uses `signHere`, `initialHere`, and `dateSigned` tabs. Positions are PDF points from the top-left. A spot may also carry anchor text.
-
-Without those two values, or with `--dry-run`, the command writes the envelope preview and does not call the API.
+Without DocuSign credentials, or with `--dry-run`, the command writes the envelope preview and does not call the API. The preview omits the PDF bytes.
 
 ## After signing
 
@@ -36,13 +30,15 @@ Start the webhook listener:
 python3 -m tc_agent serve-webhooks --port 8787
 ```
 
-Point DocuSeal at `/webhooks/docuseal` and DocuSign Connect at `/webhooks/docusign`. The listener downloads completed PDFs into `transactions/<address>/signed/` and appends a line to `notifications.log`.
+Point DocuSign Connect at `/webhooks/docusign`, or set `TC_WEBHOOK_PUBLIC_URL` so each envelope registers its own completed-event notification. The listener downloads the combined signed PDF and the certificate of completion into `transactions/<address>/signed/` and appends a line to `notifications.log`.
 
 If webhooks are not reachable, poll:
 
 ```bash
 python3 -m tc_agent poll
 ```
+
+If the signing path is `docusign + dotloop compliance upload`, the completed DocuSign package is then uploaded into the brokerage Dotloop loop. See `docs/dotloop.md`.
 
 ## Tests
 

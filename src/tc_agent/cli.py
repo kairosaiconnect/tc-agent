@@ -8,6 +8,10 @@ import sys
 from pathlib import Path
 
 from tc_agent.counteroffer import run_counter
+from tc_agent.dotloop import authorize_url, exchange_authorization_code as exchange_dotloop_code
+from tc_agent.dotloop_flow import upload_package
+from tc_agent.envfile import load_env
+from tc_agent.esign.docusign_auth import consent_url, exchange_authorization_code, request_jwt_token
 from tc_agent.grid import render_grid, render_page
 from tc_agent.paths import repo_root
 from tc_agent.review import approve_checklist
@@ -24,7 +28,21 @@ def _print(data: object) -> None:
         print(data)
 
 
+def _signers(raw_signers: list[str]) -> list[dict[str, str]]:
+    signers = []
+    for raw in raw_signers:
+        parts = [part.strip() for part in raw.split(",")]
+        if len(parts) < 3:
+            raise SystemExit("Pass --signer role,name,email or role,name,email,routing_order")
+        signer = {"role": parts[0], "name": parts[1], "email": parts[2]}
+        if len(parts) > 3 and parts[3]:
+            signer["routing_order"] = parts[3]
+        signers.append(signer)
+    return signers
+
+
 def main(argv: list[str] | None = None) -> int:
+    load_env()
     parser = argparse.ArgumentParser(prog="tc-agent", description="Transaction Coordinator agent tools")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -38,8 +56,9 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("send", help="Send an approved package for signature")
     p.add_argument("folder")
-    p.add_argument("--provider", default=None)
-    p.add_argument("--signer", action="append", default=[], help="role,name,email")
+    p.add_argument("--provider", default=None, help="docusign, dotloop, or docusign + dotloop compliance upload")
+    p.add_argument("--signer", action="append", default=[], help="role,name,email[,routing_order]")
+    p.add_argument("--document-mode", choices=["separate", "merged"], default=None)
     p.add_argument("--dry-run", action="store_true")
 
     p = sub.add_parser("grid", help="Render a page with a coordinate grid")
@@ -66,8 +85,30 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("poll", help="Poll signature status and download completed PDFs")
     p.add_argument("--folder", default=None)
 
-    p = sub.add_parser("serve-webhooks", help="Listen for DocuSeal and DocuSign callbacks")
+    p = sub.add_parser("serve-webhooks", help="Listen for DocuSign and Dotloop callbacks")
     p.add_argument("--port", type=int, default=8787)
+
+    p = sub.add_parser("docusign-consent-url", help="Print the DocuSign consent URL for JWT or OAuth")
+    p.add_argument("--redirect-uri", required=True)
+
+    p = sub.add_parser("docusign-exchange", help="Exchange a DocuSign authorization code for tokens")
+    p.add_argument("--code", required=True)
+    p.add_argument("--redirect-uri", required=True)
+
+    sub.add_parser("docusign-jwt", help="Mint a DocuSign access token with the JWT grant")
+
+    p = sub.add_parser("dotloop-authorize-url", help="Print the Dotloop OAuth authorize URL")
+    p.add_argument("--redirect-uri", required=True)
+
+    p = sub.add_parser("dotloop-exchange", help="Exchange a Dotloop authorization code for tokens")
+    p.add_argument("--code", required=True)
+    p.add_argument("--redirect-uri", required=True)
+
+    p = sub.add_parser("dotloop-upload", help="Upload an approved or signed package to Dotloop")
+    p.add_argument("folder")
+    p.add_argument("--signer", action="append", default=[])
+    p.add_argument("--compliance", action="store_true")
+    p.add_argument("--dry-run", action="store_true")
 
     args = parser.parse_args(argv)
     root = repo_root()
@@ -82,10 +123,7 @@ def main(argv: list[str] | None = None) -> int:
             _print(approve_checklist(Path(args.folder), args.by))
             return 0
         if args.cmd == "send":
-            signers = []
-            for raw in args.signer:
-                role, name, email = [part.strip() for part in raw.split(",", 2)]
-                signers.append({"role": role, "name": name, "email": email})
+            signers = _signers(args.signer)
             if not signers:
                 raise SystemExit("Pass at least one --signer role,name,email")
             _print(
@@ -94,6 +132,7 @@ def main(argv: list[str] | None = None) -> int:
                     signers=signers,
                     provider_name=args.provider,
                     dry_run=args.dry_run,
+                    document_mode=args.document_mode,
                     root=root,
                 )
             )
@@ -130,6 +169,36 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.cmd == "serve-webhooks":
             serve(port=args.port, root=root)
+            return 0
+        if args.cmd == "docusign-consent-url":
+            print(consent_url(redirect_uri=args.redirect_uri))
+            return 0
+        if args.cmd == "docusign-exchange":
+            token = exchange_authorization_code(args.code, args.redirect_uri, root)
+            _print({"saved": True, "expires_at": token.get("expires_at")})
+            return 0
+        if args.cmd == "docusign-jwt":
+            token = request_jwt_token(root)
+            _print({"saved": True, "expires_at": token.get("expires_at")})
+            return 0
+        if args.cmd == "dotloop-authorize-url":
+            print(authorize_url(redirect_uri=args.redirect_uri))
+            return 0
+        if args.cmd == "dotloop-exchange":
+            token = exchange_dotloop_code(args.code, args.redirect_uri, root)
+            _print({"saved": True, "expires_at": token.get("expires_at")})
+            return 0
+        if args.cmd == "dotloop-upload":
+            signers = _signers(args.signer) if args.signer else []
+            _print(
+                upload_package(
+                    Path(args.folder),
+                    signers=signers,
+                    dry_run=args.dry_run,
+                    compliance=args.compliance,
+                    root=root,
+                )
+            )
             return 0
     except PrepareError as exc:
         _print({"error": str(exc), **exc.payload})

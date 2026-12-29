@@ -8,6 +8,7 @@ from typing import Any
 
 from tc_agent.config_loader import load_yaml, save_yaml
 from tc_agent.paths import config_dir, repo_root
+from tc_agent.signing_path import normalize_signing_path
 
 QUESTIONS = [
     {"id": "agent_name", "prompt": "What is your name as it should appear on forms?"},
@@ -20,9 +21,16 @@ QUESTIONS = [
     {"id": "brokerage_license", "prompt": "What is the brokerage license number?"},
     {"id": "brokerage_phone", "prompt": "What is the brokerage phone number?"},
     {"id": "compensation_percent", "prompt": "Default buyer-broker compensation percent, if you use one? (leave blank to fill per deal)"},
-    {"id": "signature_platform", "prompt": "Which signature platform should be the default: docuseal, docusign, or none for now?"},
-    {"id": "compliance_destination", "prompt": "Where do signed files go for brokerage compliance? (example: Dotloop loop email, broker email, or none)"},
-    {"id": "dotloop_email", "prompt": "If you use Dotloop, what is the loop email that should receive signed PDFs? (optional)"},
+    {
+        "id": "signing_path",
+        "prompt": "Which signing path should be the default: docusign, dotloop, or docusign + dotloop compliance upload?",
+    },
+    {
+        "id": "docusign_document_mode",
+        "prompt": "For DocuSign, send the package as separate documents or one merged PDF? (separate or merged)",
+    },
+    {"id": "compliance_destination", "prompt": "Where do signed files go for brokerage compliance? (example: Dotloop, broker email, or none)"},
+    {"id": "dotloop_template_id", "prompt": "If the brokerage uses a Dotloop loop template, what is the template id? (optional)"},
     {"id": "required_forms_notes", "prompt": "Which forms does your brokerage require at buyer signup, initial offer, counter, and amendment? Note any private brokerage forms."},
     {"id": "preferences", "prompt": "Any other preferences? (default earnest holder, inspection days, offer expiration time)"},
 ]
@@ -37,6 +45,11 @@ def setup_complete(root: Path | None = None) -> bool:
 def apply_answers(answers: dict[str, Any], root: Path | None = None) -> dict[str, str]:
     root = root or repo_root()
     cfg = config_dir(root)
+    raw_path = answers.get("signing_path") or answers.get("signature_platform") or "docusign"
+    signing_path = normalize_signing_path(str(raw_path))
+    mode = str(answers.get("docusign_document_mode") or "separate").strip().lower()
+    if mode not in {"separate", "merged"}:
+        mode = "separate"
     brokerage = {
         "setup_complete": True,
         "setup_completed_at": datetime.now(timezone.utc).isoformat(),
@@ -54,10 +67,15 @@ def apply_answers(answers: dict[str, Any], root: Path | None = None) -> dict[str
             "license": answers.get("brokerage_license") or "",
             "phone": answers.get("brokerage_phone") or "",
         },
-        "signature_platform": (answers.get("signature_platform") or "none").strip().lower(),
+        "signing_path": signing_path,
+        "docusign_document_mode": mode,
+        "dotloop": {
+            "use_loop_it": True,
+            "template_id": answers.get("dotloop_template_id") or "",
+            "folder_name": "Offer package",
+        },
         "compliance": {
             "destination": answers.get("compliance_destination") or "",
-            "dotloop_email": answers.get("dotloop_email") or "",
         },
         "preferences": {
             "notes": answers.get("preferences") or "",
@@ -85,6 +103,15 @@ def apply_answers(answers: dict[str, Any], root: Path | None = None) -> dict[str
 def _rules_markdown(brokerage: dict[str, Any], answers: dict[str, Any]) -> str:
     agent = brokerage["agent"]
     firm = brokerage["brokerage"]
+    path = brokerage.get("signing_path")
+    dotloop_note = (
+        "Dotloop Public API cannot place signature or date fields or send for signature. "
+        "If the signing path is dotloop, the agent opens the loop, places the boxes, and sends in the Dotloop UI."
+    )
+    if path == "docusign + dotloop compliance upload":
+        dotloop_note = (
+            "DocuSign collects the signatures. After the signed PDF is saved, upload that package into the brokerage Dotloop loop."
+        )
     return "\n".join(
         [
             "# Brokerage rules",
@@ -95,9 +122,10 @@ def _rules_markdown(brokerage: dict[str, Any], answers: dict[str, Any]) -> str:
             f"- License: {agent.get('license') or '(not set)'}",
             f"- Brokerage: {firm.get('name') or '(not set)'}",
             f"- State: {brokerage.get('state')}",
-            f"- Default signature platform: {brokerage.get('signature_platform')}",
+            f"- Signing path: {path}",
+            f"- DocuSign document mode: {brokerage.get('docusign_document_mode')}",
             f"- Compliance destination: {brokerage.get('compliance', {}).get('destination') or '(not set)'}",
-            f"- Dotloop email: {brokerage.get('compliance', {}).get('dotloop_email') or '(none)'}",
+            f"- Dotloop template id: {(brokerage.get('dotloop') or {}).get('template_id') or '(none)'}",
             "",
             "## Required forms and brokerage notes",
             "",
@@ -111,8 +139,8 @@ def _rules_markdown(brokerage: dict[str, Any], answers: dict[str, Any]) -> str:
             "",
             "- Never send a document for signature until the agent has reviewed the checklist and explicitly approved.",
             "- Never commit blank state or brokerage form PDFs.",
-            "- Only signatures, initials, and dates are collected in the e-sign platform. Everything else is pre-filled.",
-            "- Dotloop is compliance storage only. It cannot place signature fields.",
+            "- Only signatures, initials, and dates are collected in DocuSign. Everything else is pre-filled.",
+            f"- {dotloop_note}",
             "",
         ]
     )

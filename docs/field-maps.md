@@ -53,7 +53,7 @@ Field types: `text`, `date`, `money`, `checkbox`, `multiline`.
 
 Signature kinds: `signature`, `initial`, `date`.
 
-`when: send` means the spot is collected in DocuSeal or DocuSign on this send. `when: later` means the spot belongs to a later signer, such as the seller's acceptance, and is listed on the checklist but not sent yet.
+`when: send` means the spot is collected in DocuSign on this send. `when: later` means the spot belongs to a later signer, such as the seller's acceptance, and is listed on the checklist but not sent yet. A spot may include `anchor` text instead of relying only on coordinates.
 
 If text is wider than `max_width`, the filler shrinks the font down to 6 points, then shortens the text.
 

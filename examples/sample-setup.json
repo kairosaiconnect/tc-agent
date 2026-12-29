@@ -9,9 +9,10 @@
   "brokerage_license": "MS-B-00000",
   "brokerage_phone": "601-555-0199",
   "compensation_percent": "3",
-  "signature_platform": "docuseal",
-  "compliance_destination": "Dotloop loop email",
-  "dotloop_email": "loop@example.com",
+  "signing_path": "docusign",
+  "docusign_document_mode": "separate",
+  "compliance_destination": "broker email",
+  "dotloop_template_id": "",
   "required_forms_notes": "Initial offer uses the contract plus any conditional forms the agent confirms. Brokerage intake sheet is required at buyer signup once it has been mapped.",
   "preferences": "Earnest money held by the buyer broker unless a third party is named. Offer expires at 5:00 PM."
 }

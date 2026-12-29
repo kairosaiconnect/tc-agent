@@ -20,10 +20,12 @@ Check `config/brokerage.yaml`. If `setup_complete` is not true, stop and run thi
 5. Which state are you licensed in?
 6. What is your brokerage firm name, mailing address, license number, and phone?
 7. Default buyer-broker compensation percent, if you use one?
-8. Which signature platform should be the default: DocuSeal, DocuSign, or none for now?
-9. Where do signed files go for brokerage compliance? If Dotloop, what loop email should receive the signed PDFs?
-10. Walk through each transaction step and ask which forms are required, conditional, or optional: buyer agency signup, initial offer, counter, amendment, earnest money, and buyer agency amendment. Ask about private brokerage forms.
-11. Any other preferences, such as who usually holds earnest money, inspection days, or offer expiration time?
+8. Which signing path should be the default: `docusign`, `dotloop`, or `docusign + dotloop compliance upload`?
+9. For DocuSign, should the package go out as separate documents or one merged PDF?
+10. Where do signed files go for brokerage compliance?
+11. If the brokerage uses a Dotloop loop template, what is the template id?
+12. Walk through each transaction step and ask which forms are required, conditional, or optional: buyer agency signup, initial offer, counter, amendment, earnest money, and buyer agency amendment. Ask about private brokerage forms.
+13. Any other preferences, such as who usually holds earnest money, inspection days, or offer expiration time?
 
 Then:
 
@@ -31,6 +33,7 @@ Then:
 - Update `config/packages.yaml` so each step matches what the agent just confirmed. Keep each form marked `required`, `conditional`, or `optional`. A conditional form needs a plain-language `condition` and a `condition_key`.
 - If the state is not Mississippi, do not pretend the Mississippi maps apply. Follow `docs/GET-YOUR-STATE-FORMS.md` and `docs/mapping-new-forms.md`.
 - Tell the agent they can rerun this interview or edit the files anytime.
+- Point the agent to `docs/docusign.md` for DocuSign setup, and to `docs/dotloop.md` if the signing path uses Dotloop.
 
 You can print the question list with `python -m tc_agent interview-questions`.
 
@@ -56,11 +59,13 @@ You can print the question list with `python -m tc_agent interview-questions`.
 
 Nothing is sent without that approval. The send command refuses an unapproved checklist.
 
-- Only signatures, initials, and dates are placed in DocuSeal or DocuSign. Everything else is already filled.
-- Use the platform in `config/brokerage.yaml`, or the one the agent names.
-- Dry-run when keys are missing: `python -m tc_agent send <folder> --provider docuseal --signer "Buyer,Name,email" --dry-run`.
-- After a live send, signed PDFs are saved to `transactions/<address>/signed/` by the webhook listener or by `python -m tc_agent poll`.
-- If brokerage rules say signed files go to Dotloop, that is a compliance copy after signing. Dotloop cannot place the signature fields. See `docs/dotloop.md`.
+- DocuSign is the e-signature provider. Only signatures, initials, and dates are placed. Everything else is already filled.
+- Use the signing path in `config/brokerage.yaml`, or the one the agent names: `docusign`, `dotloop`, or `docusign + dotloop compliance upload`.
+- For DocuSign, include the buyer and, when there is one, the co-buyer. Buyer signs before co-buyer unless the agent sets a different routing order.
+- Dry-run when keys are missing: `python -m tc_agent send <folder> --signer "Buyer,Name,email" --dry-run`.
+- After a live DocuSign send, the combined signed PDF and the certificate of completion are saved to `transactions/<address>/signed/` by the webhook listener or by `python -m tc_agent poll`.
+- If the signing path is `dotloop`, create the loop and upload the merged PDF, then tell the agent to open the loop, place the signature and date boxes, and send in the Dotloop UI. The Dotloop API cannot do that step. See `docs/dotloop.md`.
+- If the signing path is `docusign + dotloop compliance upload`, send with DocuSign, then upload the signed package into the brokerage loop.
 
 ## Counteroffers
 

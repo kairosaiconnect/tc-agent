@@ -63,9 +63,10 @@ def test_setup_interview_writes_config(tmp_path: Path):
             "brokerage_address": "1 Main",
             "brokerage_license": "B-1",
             "brokerage_phone": "601-555-0199",
-            "signature_platform": "docusign",
+            "signing_path": "docusign + dotloop compliance upload",
+            "docusign_document_mode": "merged",
             "compliance_destination": "Dotloop",
-            "dotloop_email": "loop@example.com",
+            "dotloop_template_id": "1424",
             "required_forms_notes": "Broker intake form at signup.",
             "preferences": "Expire offers at 5 PM.",
         },
@@ -74,7 +75,8 @@ def test_setup_interview_writes_config(tmp_path: Path):
     assert setup_complete(root) is True
     rules = Path(written["rules"]).read_text()
     assert "Sample Brokerage" in rules
-    assert "loop@example.com" in rules
+    assert "compliance upload" in rules
     assert "Broker intake form at signup." in rules
     brokerage = (root / "config" / "brokerage.yaml").read_text()
-    assert "docusign" in brokerage
+    assert "docusign + dotloop compliance upload" in brokerage
+    assert "merged" in brokerage

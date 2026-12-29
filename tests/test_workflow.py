@@ -58,7 +58,7 @@ def test_send_requires_approval(tmp_path: Path):
         send_for_signature(
             folder,
             signers=[{"role": "Buyer", "name": "Alex Buyer", "email": "alex@example.com"}],
-            provider_name="docuseal",
+            provider_name="docusign",
             dry_run=True,
             root=root,
         )
@@ -66,9 +66,10 @@ def test_send_requires_approval(tmp_path: Path):
     sent = send_for_signature(
         folder,
         signers=[{"role": "Buyer", "name": "Alex Buyer", "email": "alex.buyer@example.com"}],
-        provider_name="docuseal",
+        provider_name="docusign",
         dry_run=True,
         root=root,
     )
     assert sent["dry_run"] is True
-    assert sent["result"]["request"]["documents"][0]["fields"][0]["type"] == "signature"
+    tabs = sent["result"]["request"]["recipients"]["signers"][0]["tabs"]
+    assert tabs["signHereTabs"]

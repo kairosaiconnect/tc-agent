@@ -13,10 +13,16 @@ brokerage:
   address: ""
   license: ""
   phone: ""
-signature_platform: none
+# docusign | dotloop | docusign + dotloop compliance upload
+signing_path: docusign
+# separate | merged
+docusign_document_mode: separate
+dotloop:
+  use_loop_it: true
+  template_id: ""
+  folder_name: "Offer package"
 compliance:
   destination: ""
-  dotloop_email: ""
 preferences:
   notes: ""
   required_forms_notes: ""

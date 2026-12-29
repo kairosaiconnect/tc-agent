@@ -17,6 +17,8 @@ transactions/**
 !.env.example
 *.pem
 docusign_private_key*
+.docusign-token.json
+.dotloop-token.json
 
 # Python
 __pycache__/

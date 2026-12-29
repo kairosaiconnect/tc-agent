@@ -87,12 +87,8 @@ def env_flag_dry_run(explicit: bool | None = None) -> bool:
 
 def get_provider(name: str) -> ESignProvider:
     key = name.strip().lower()
-    if key == "docuseal":
-        from tc_agent.esign.docuseal import DocuSealProvider
-
-        return DocuSealProvider()
     if key == "docusign":
         from tc_agent.esign.docusign import DocuSignProvider
 
         return DocuSignProvider()
-    raise ValueError(f"Unknown e-sign provider '{name}'. Use docuseal or docusign.")
+    raise ValueError(f"Unknown e-sign provider '{name}'. DocuSign is the only e-sign provider.")

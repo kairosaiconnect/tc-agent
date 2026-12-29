@@ -119,7 +119,7 @@ def make_repo(tmp: Path) -> Path:
                 "state": "teststate",
                 "agent": {"name": "Alex Agent", "license": "1", "phone": "555", "email": "a@example.com"},
                 "brokerage": {"name": "Sample Brokerage", "address": "1 Main", "license": "B", "phone": "555"},
-                "signature_platform": "docuseal",
+                "signing_path": "docusign",
             },
             sort_keys=False,
         )

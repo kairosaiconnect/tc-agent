@@ -1,13 +1,13 @@
 # Customize this pack for your brokerage
 
-Fork the repository. Each brokerage should keep its own fork, because required forms, private forms, compliance steps, and signature platforms differ.
+Fork the repository. Each brokerage should keep its own fork, because required forms, private forms, compliance steps, and signing paths differ.
 
 ## Files the assistant always reads
 
 | File | What you change |
 | --- | --- |
-| `BROKERAGE_RULES.md` | Plain-language rules for this office: compliance destination, Dotloop email, approval rules, preferences. |
-| `config/brokerage.yaml` | Agent and brokerage identity, state, signature platform, compliance destination. |
+| `BROKERAGE_RULES.md` | Plain-language rules for this office: signing path, compliance destination, approval rules, preferences. |
+| `config/brokerage.yaml` | Agent and brokerage identity, state, signing path, compliance destination. |
 | `config/packages.yaml` | Which forms belong to each transaction step, and whether each form is required, conditional, or optional. |
 | `config/brokerage-forms.yaml` | Private brokerage forms and the path to each field map. |
 
@@ -22,7 +22,7 @@ On first run, `setup_complete` in `config/brokerage.yaml` is false. The assistan
 - required, conditional, and optional forms for each step
 - private brokerage forms
 - where signed files go for the broker or Dotloop
-- DocuSeal, DocuSign, or neither yet
+- signing path: `docusign`, `dotloop`, or `docusign + dotloop compliance upload`
 - preferences such as earnest-money holder and offer expiration
 
 Answers are written into the config and `BROKERAGE_RULES.md`. Rerun the interview anytime, or edit the files directly.
