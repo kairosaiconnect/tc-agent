@@ -13,8 +13,11 @@ CLIENT_PROPERTIES = {
     "Lender Name": "rich_text",
     "Lender Email": "email",
     "Pre-Approval Amount": "number",
-    "Status": "rich_text",
+    "Status": "select",
 }
+
+# Used only when creating a new Clients database. Existing databases keep their own options.
+CLIENT_STATUS_OPTIONS = ["Active", "Inactive"]
 
 AGENT_PROPERTIES = {
     "Name": "title",

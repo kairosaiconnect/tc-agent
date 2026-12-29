@@ -8,10 +8,14 @@ from typing import Any
 from tc_agent.crm.schema import (
     AGENT_PROPERTIES,
     CLIENT_PROPERTIES,
+    CLIENT_STATUS_OPTIONS,
     CLIENT_TYPES,
     DEAL_STATUSES,
 )
 from tc_agent.esign.base import http_json
+from tc_agent.values import percent_of
+
+MONEY_FIELDS = {"Earnest Money", "Seller Concessions", "Offer Price", "Pre-Approval Amount"}
 
 NOTION_VERSION = "2022-06-28"
 API = "https://api.notion.com/v1"
@@ -55,11 +59,42 @@ def _rich(value: Any) -> list[dict[str, Any]]:
     return [{"type": "text", "text": {"content": text}}] if text else []
 
 
-def record_to_properties(record: dict[str, Any], schema: dict[str, str]) -> dict[str, Any]:
+def money_amount(value: Any, offer_price: Any = None, *, concessions: bool = False) -> float:
+    """Turn a percent or dollar value into a dollar amount."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        number = float(value)
+        text = str(value)
+    else:
+        text = str(value).strip()
+        if text.endswith("%"):
+            amount = percent_of(offer_price, text)
+            if amount is None:
+                raise ValueError(f"Cannot convert {value!r} to dollars without an offer price")
+            return float(amount)
+        number = float(text.replace("$", "").replace(",", ""))
+    if concessions and number <= 10 and "$" not in text and "%" not in text:
+        amount = percent_of(offer_price, number)
+        if amount is None:
+            raise ValueError(f"Cannot convert concession {value!r} to dollars without an offer price")
+        return float(amount)
+    if isinstance(value, str) and value.strip().endswith("%"):
+        amount = percent_of(offer_price, value)
+        if amount is None:
+            raise ValueError(f"Cannot convert {value!r} to dollars without an offer price")
+        return float(amount)
+    return number
+
+
+def record_to_properties(
+    record: dict[str, Any],
+    schema: dict[str, str],
+    live_types: dict[str, str] | None = None,
+) -> dict[str, Any]:
     props: dict[str, Any] = {}
-    for name, kind in schema.items():
+    for name, fallback in schema.items():
         if name not in record or record.get(name) in (None, ""):
             continue
+        kind = (live_types or {}).get(name) or fallback
         value = record[name]
         if kind == "title":
             props[name] = {"title": _rich(value)}
@@ -70,7 +105,15 @@ def record_to_properties(record: dict[str, Any], schema: dict[str, str]) -> dict
         elif kind == "phone_number":
             props[name] = {"phone_number": str(value)}
         elif kind == "number":
-            props[name] = {"number": float(value)}
+            if name in {"Earnest Money", "Seller Concessions"}:
+                amount = money_amount(
+                    value,
+                    record.get("Offer Price"),
+                    concessions=name == "Seller Concessions",
+                )
+            else:
+                amount = float(str(value).replace("$", "").replace(",", ""))
+            props[name] = {"number": amount}
         elif kind == "select":
             props[name] = {"select": {"name": str(value)}}
         elif kind == "date":
@@ -92,8 +135,10 @@ def database_payload(title: str, parent_page_id: str, properties: dict[str, Any]
 def clients_schema() -> dict[str, Any]:
     props: dict[str, Any] = {}
     for name, kind in CLIENT_PROPERTIES.items():
-        if kind == "select":
+        if name == "Client Type":
             props[name] = {"select": {"options": [{"name": item} for item in CLIENT_TYPES]}}
+        elif name == "Status":
+            props[name] = {"select": {"options": [{"name": item} for item in CLIENT_STATUS_OPTIONS]}}
         else:
             props[name] = {kind: {}}
     return props
@@ -114,10 +159,10 @@ def deals_schema(clients_id: str, agents_id: str) -> dict[str, Any]:
         "Legal Description": {"rich_text": {}},
         "Year Built": {"number": {}},
         "Seller Name": {"rich_text": {}},
-        "Offer Price": {"number": {}},
-        "Earnest Money": {"rich_text": {}},
+        "Offer Price": {"number": {"format": "dollar"}},
+        "Earnest Money": {"number": {"format": "dollar"}},
         "Closing Date": {"date": {}},
-        "Seller Concessions": {"rich_text": {}},
+        "Seller Concessions": {"number": {"format": "dollar"}},
         "Offer Expiration": {"date": {}},
         "Status": {"select": {"options": [{"name": item} for item in DEAL_STATUSES]}},
         "Notes": {"rich_text": {}},
@@ -132,6 +177,7 @@ class NotionStore:
         self.clients_id = os.environ.get("NOTION_CLIENTS_DATABASE_ID", "").strip()
         self.agents_id = os.environ.get("NOTION_AGENTS_DATABASE_ID", "").strip()
         self.deals_id = os.environ.get("NOTION_DEALS_DATABASE_ID", "").strip()
+        self._types: dict[str, dict[str, str]] = {}
 
     def configured(self) -> bool:
         return bool(self.token and self.clients_id and self.agents_id and self.deals_id)
@@ -142,6 +188,17 @@ class NotionStore:
             "Notion-Version": NOTION_VERSION,
             "Accept": "application/json",
         }
+
+    def _property_types(self, database_id: str) -> dict[str, str]:
+        if database_id in self._types:
+            return self._types[database_id]
+        result = http_json("GET", f"{API}/databases/{database_id}", headers=self._headers())
+        types = {
+            name: str(prop.get("type") or "")
+            for name, prop in (result.get("properties") or {}).items()
+        }
+        self._types[database_id] = types
+        return types
 
     def _query(self, database_id: str) -> list[dict[str, Any]]:
         if not self.configured():
@@ -189,7 +246,7 @@ class NotionStore:
             if str(row.get(title_key) or "").strip().lower() == needle:
                 existing = row
                 break
-        props = record_to_properties(record, schema)
+        props = record_to_properties(record, schema, self._property_types(database_id))
         if existing and existing.get("id"):
             result = http_json(
                 "PATCH",
@@ -224,9 +281,9 @@ class NotionStore:
             "Year Built": "number",
             "Seller Name": "rich_text",
             "Offer Price": "number",
-            "Earnest Money": "rich_text",
+            "Earnest Money": "number",
             "Closing Date": "date",
-            "Seller Concessions": "rich_text",
+            "Seller Concessions": "number",
             "Offer Expiration": "date",
             "Status": "select",
             "Notes": "rich_text",

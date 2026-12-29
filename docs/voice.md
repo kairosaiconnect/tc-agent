@@ -12,7 +12,8 @@ The realtor talks to the host AI. The host AI runs the commands in this repo. Th
 ## Turn rules
 
 - Use short spoken turns.
-- Ask one question at a time.
+- Ask one question at a time when a required field is still missing.
+- If the realtor gives several offer terms in one turn, keep all of them and ask only for what is still missing.
 - Ask only for required fields that are still missing.
 - Look up the client before asking for contact details that are already in the CRM.
 - If a client or listing-agent name matches more than one record, read the choices and ask which one.
@@ -23,46 +24,22 @@ The realtor talks to the host AI. The host AI runs the commands in this repo. Th
 
 ## Sample script
 
-Fake client: Alex Buyer, with co-buyer Jordan Buyer. Fake listing agent: Lee Lister. Fake property: 123 Sample Street.
+Fake client: Alex Buyer, with co-buyer Jordan Buyer. Fake listing agent: Riley Listing. Fake property: 123 Sample Street.
 
-Realtor: Alex Buyer wants to make an offer on 123 Sample Street.
+Realtor: Alex Buyer wants to offer on 123 Sample Street. Two fifty, one percent earnest, close March 15, 2027, three percent seller concessions, and the offer expires February 3, 2027 at 5 PM.
 
-Assistant: I found Alex Buyer, with co-buyer Jordan Buyer. Is that the right client?
-
-Realtor: Yes.
-
-Assistant: What is the offer price?
-
-Realtor: Two fifty.
-
-Assistant: I heard two hundred fifty thousand. Is that right?
+Assistant: I found Alex Buyer, with co-buyer Jordan Buyer. I heard $250,000, 1 percent earnest money, closing March 15, 2027, 3 percent seller concessions, and expiration February 3, 2027 at 5 PM. Is that right?
 
 Realtor: Yes.
-
-Assistant: What earnest money should I use?
-
-Realtor: One percent.
-
-Assistant: Closing date?
-
-Realtor: March 15, 2026.
-
-Assistant: Seller concessions?
-
-Realtor: Three percent.
-
-Assistant: When should the offer expire?
-
-Realtor: February 3 at 5 PM.
 
 Assistant: Is this dual agency? Was the house built before 1978? Will a third party hold the earnest money?
 
-The assistant asks those only if the package config marks them conditional and the deal record does not already answer them.
+The assistant asks those only if the package config marks them conditional and the deal record does not already answer them. It does not re-ask terms the realtor already gave.
 
-Assistant: Here are the key terms. Alex Buyer and Jordan Buyer. 123 Sample Street, Jackson. Offer price $250,000. Earnest money 1 percent. Closing March 15, 2026. Seller concessions 3 percent. Offer expires February 3 at 5 PM. Listing agent Lee Lister. Do you approve sending this offer to Alex and Jordan for signature?
+Assistant: Here are the key terms. Alex Buyer and Jordan Buyer. 123 Sample Street, Jackson. Offer price $250,000. Earnest money 1 percent. Closing March 15, 2027. Seller concessions 3 percent. Offer expires February 3, 2027 at 5 PM. Listing agent Riley Listing. Do you approve sending this offer to Alex and Jordan for signature?
 
 Realtor: Yes, send it.
 
 Only after that explicit yes does the assistant approve the checklist and send the DocuSign envelope.
 
-When DocuSign completes, the assistant tells the realtor the signed package is saved and reads the draft email to Lee Lister. It sends that email only after another explicit yes.
+When DocuSign completes, the assistant tells the realtor the signed package is saved and reads the draft email to Riley Listing. It sends that email only after another explicit yes.

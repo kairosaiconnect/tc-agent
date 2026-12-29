@@ -17,11 +17,13 @@ Without those values, Notion commands stay in dry-run.
 
 Use these property names exactly.
 
-**Clients:** Name (title), Email, Phone, Co-Buyer Name, Co-Buyer Email, Mailing Address, Client Type (Buyer/Seller/Both), Lender Name, Lender Email, Pre-Approval Amount, Status.
+**Clients:** Name (title), Email (email), Phone (phone), Co-Buyer Name, Co-Buyer Email (email), Mailing Address, Client Type (select: Buyer/Seller/Both), Lender Name, Lender Email (email), Pre-Approval Amount (dollar number), Status (select).
 
-**Agents:** Name (title), Brokerage, Email, Phone, License Number.
+**Agents:** Name (title), Brokerage, Email (email), Phone (phone), License Number.
 
-**Deals:** Property Address (title), Client (relation to Clients), Listing Agent (relation to Agents), City, Zip, County, Legal Description, Year Built, Seller Name, Offer Price, Earnest Money, Closing Date, Seller Concessions, Offer Expiration, Status, Notes.
+**Deals:** Property Address (title), Client (relation to Clients), Listing Agent (relation to Agents), City, Zip, County, Legal Description, Year Built (number), Seller Name, Offer Price (dollar number), Earnest Money (dollar number), Closing Date (date), Seller Concessions (dollar number), Offer Expiration (date), Status (select), Notes.
+
+The reader follows the property type on the database. Earnest Money and Seller Concessions may be dollar numbers, as in the demo databases, or rich text, as in databases created by the earlier setup command. When the property is a number, a percent such as `1%` or `3%` is converted to dollars from Offer Price before it is written. A text property keeps the original percent or dollar text.
 
 Deal Status values: Drafting, Awaiting Review, Out for Signature, Signed, Sent to Listing Agent, Counter Received, Under Contract, Closed, Dead.
 
