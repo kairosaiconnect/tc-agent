@@ -185,6 +185,7 @@ def main(argv: list[str] | None = None) -> int:
             print(result["summary"])
             print("\n--- buyer draft ---\n")
             print(result["buyer_draft"])
+            print(f"\n{result['notice']}")
             return 0
         if args.cmd == "setup-status":
             _print({"setup_complete": setup_complete(root)})

@@ -286,6 +286,9 @@ def test_handoff_requires_approval_and_dry_run_does_not_send(tmp_path: Path):
     draft = prepare_handoff(folder, root)
     assert draft["status"] == "awaiting_realtor_approval"
     assert draft["to"] == "lee.lister@example.com"
+    assert "not sent until the realtor approves" not in draft["body"]
+    assert draft["notice"] == "This draft is not sent until the realtor approves it."
+    assert draft["body"] == "Please find the signed offer package for 123 Sample Street attached."
     with pytest.raises(PermissionError):
         send_handoff(folder, root=root)
     approve_handoff(folder, "Alex Agent")
@@ -351,6 +354,7 @@ def test_completion_prepares_handoff_without_sending(tmp_path: Path, monkeypatch
     assert saved
     draft = json.loads((folder / "handoff" / "draft.json").read_text())
     assert draft["status"] == "awaiting_realtor_approval"
+    assert "not sent until the realtor approves" not in draft["body"]
     store = LocalStore(root / "crm" / "store.json")
     assert store.find_deal("123 Sample Street")["Status"] == "Signed"
 

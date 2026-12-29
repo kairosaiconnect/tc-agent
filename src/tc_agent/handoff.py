@@ -12,6 +12,8 @@ from tc_agent.crm.store import sync_status_for_folder
 from tc_agent.mail.providers import get_sender
 from tc_agent.paths import repo_root
 
+HANDOFF_NOTICE = "This draft is not sent until the realtor approves it."
+
 
 def _offer(folder: Path) -> dict[str, Any]:
     path = folder / "offer.json"
@@ -40,12 +42,10 @@ def prepare_handoff(folder: Path, root: Path | None = None) -> dict[str, Any]:
         "to": to_addr,
         "from": offer.get("buyer_agent_email") or "",
         "subject": f"Signed offer package for {address}",
-        "body": (
-            f"Please find the signed offer package for {address} attached.\n\n"
-            "This draft is not sent until the realtor approves it."
-        ),
+        "body": f"Please find the signed offer package for {address} attached.",
         "attachments": [str(path) for path in attachments],
         "status": "awaiting_realtor_approval",
+        "notice": HANDOFF_NOTICE,
         "prepared_at": datetime.now(timezone.utc).isoformat(),
     }
     out = folder / "handoff"

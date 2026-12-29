@@ -135,8 +135,6 @@ def summarize(current: dict[str, Any], incoming_text: str, source_name: str) -> 
         [
             "",
             "Please tell me whether you want to accept, reject, or counter again. Nothing will be signed or sent until you decide and I confirm.",
-            "",
-            "Draft only — agent must approve before this note goes to the buyer.",
         ]
     )
     return {
@@ -144,6 +142,7 @@ def summarize(current: dict[str, Any], incoming_text: str, source_name: str) -> 
         "diff": rows,
         "summary": "\n".join(lines),
         "buyer_draft": "\n".join(draft),
+        "notice": "Draft only. The agent must approve this note before it goes to the buyer.",
     }
 
 

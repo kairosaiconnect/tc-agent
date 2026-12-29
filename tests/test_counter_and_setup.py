@@ -45,7 +45,12 @@ def test_counter_writes_summary(tmp_path: Path):
     result = run_counter(transaction_dir=folder, source=source)
     assert (folder / "counters" / "summary.md").is_file()
     assert "240,000" in result["summary"]
-    assert "Draft only" in result["buyer_draft"]
+    assert "Draft only" not in result["buyer_draft"]
+    assert "must approve" not in result["buyer_draft"]
+    assert "Draft only" in result["notice"]
+    saved = (folder / "counters" / "buyer-draft.txt").read_text()
+    assert "Draft only" not in saved
+    assert "Alex Buyer" in saved
 
 
 def test_setup_interview_writes_config(tmp_path: Path):
