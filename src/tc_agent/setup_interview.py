@@ -31,6 +31,8 @@ QUESTIONS = [
     },
     {"id": "compliance_destination", "prompt": "Where do signed files go for brokerage compliance? (example: Dotloop, broker email, or none)"},
     {"id": "dotloop_template_id", "prompt": "If the brokerage uses a Dotloop loop template, what is the template id? (optional)"},
+    {"id": "crm_provider", "prompt": "Where should client, agent, and deal records live: local JSON for a demo, or Notion?"},
+    {"id": "email_provider", "prompt": "How should the agent check mail and send the listing-agent email: dry-run, gmail, or imap?"},
     {"id": "required_forms_notes", "prompt": "Which forms does your brokerage require at buyer signup, initial offer, counter, and amendment? Note any private brokerage forms."},
     {"id": "preferences", "prompt": "Any other preferences? (default earnest holder, inspection days, offer expiration time)"},
 ]
@@ -76,6 +78,13 @@ def apply_answers(answers: dict[str, Any], root: Path | None = None) -> dict[str
         },
         "compliance": {
             "destination": answers.get("compliance_destination") or "",
+        },
+        "crm": {
+            "provider": (answers.get("crm_provider") or "local").strip().lower(),
+            "local_path": "crm/store.json",
+        },
+        "email": {
+            "provider": (answers.get("email_provider") or "dry-run").strip().lower(),
         },
         "preferences": {
             "notes": answers.get("preferences") or "",
@@ -126,6 +135,8 @@ def _rules_markdown(brokerage: dict[str, Any], answers: dict[str, Any]) -> str:
             f"- DocuSign document mode: {brokerage.get('docusign_document_mode')}",
             f"- Compliance destination: {brokerage.get('compliance', {}).get('destination') or '(not set)'}",
             f"- Dotloop template id: {(brokerage.get('dotloop') or {}).get('template_id') or '(none)'}",
+            f"- CRM: {(brokerage.get('crm') or {}).get('provider') or 'local'}",
+            f"- Email: {(brokerage.get('email') or {}).get('provider') or 'dry-run'}",
             "",
             "## Required forms and brokerage notes",
             "",
@@ -138,6 +149,7 @@ def _rules_markdown(brokerage: dict[str, Any], answers: dict[str, Any]) -> str:
             "## Hard rules",
             "",
             "- Never send a document for signature until the agent has reviewed the checklist and explicitly approved.",
+            "- Never email the listing agent until the realtor explicitly approves that email.",
             "- Never commit blank state or brokerage form PDFs.",
             "- Only signatures, initials, and dates are collected in DocuSign. Everything else is pre-filled.",
             f"- {dotloop_note}",

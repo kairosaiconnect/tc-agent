@@ -24,8 +24,10 @@ Check `config/brokerage.yaml`. If `setup_complete` is not true, stop and run thi
 9. For DocuSign, should the package go out as separate documents or one merged PDF?
 10. Where do signed files go for brokerage compliance?
 11. If the brokerage uses a Dotloop loop template, what is the template id?
-12. Walk through each transaction step and ask which forms are required, conditional, or optional: buyer agency signup, initial offer, counter, amendment, earnest money, and buyer agency amendment. Ask about private brokerage forms.
-13. Any other preferences, such as who usually holds earnest money, inspection days, or offer expiration time?
+12. Should client records live in local JSON or Notion?
+13. Should inbox checks and the listing-agent email use dry-run, Gmail, or IMAP?
+14. Walk through each transaction step and ask which forms are required, conditional, or optional: buyer agency signup, initial offer, counter, amendment, earnest money, and buyer agency amendment. Ask about private brokerage forms.
+15. Any other preferences, such as who usually holds earnest money, inspection days, or offer expiration time?
 
 Then:
 
@@ -34,6 +36,7 @@ Then:
 - If the state is not Mississippi, do not pretend the Mississippi maps apply. Follow `docs/GET-YOUR-STATE-FORMS.md` and `docs/mapping-new-forms.md`.
 - Tell the agent they can rerun this interview or edit the files anytime.
 - Point the agent to `docs/docusign.md` for DocuSign setup, and to `docs/dotloop.md` if the signing path uses Dotloop.
+- Point the agent to `docs/notion-crm.md` for the client store, and to `docs/voice.md` for a spoken offer.
 
 You can print the question list with `python -m tc_agent interview-questions`.
 
@@ -43,6 +46,18 @@ You can print the question list with `python -m tc_agent interview-questions`.
 - `templates/brokerage/` holds brokerage-private forms.
 - `transactions/<property-address>/` holds drafts, sent copies, signed copies, the checklist, and counteroffer notes.
 - Blank PDFs are never committed.
+
+## Voice offer intake
+
+When the realtor is speaking, follow `docs/voice.md`.
+
+- Use short turns. Ask one question at a time.
+- Look up the client with `python -m tc_agent crm-lookup-client "<name>"`. If the result is ambiguous, ask which person they meant.
+- Ask only for required offer fields that are still missing after the CRM lookup.
+- Confirm names, prices, and dates that could have been misheard.
+- Start or update the deal with `python -m tc_agent crm-deal <deal.json>`.
+- Read the key terms back. Require an explicit spoken approval before `approve` and `send`.
+- This repo does not hear or speak. The host AI does. Grok Bot voice is the primary host. ChatGPT or Claude voice works only when that session can run the commands or hand them off.
 
 ## Preparing a package
 
@@ -66,6 +81,8 @@ Nothing is sent without that approval. The send command refuses an unapproved ch
 - After a live DocuSign send, the combined signed PDF and the certificate of completion are saved to `transactions/<address>/signed/` by the webhook listener or by `python -m tc_agent poll`.
 - If the signing path is `dotloop`, create the loop and upload the merged PDF, then tell the agent to open the loop, place the signature and date boxes, and send in the Dotloop UI. The Dotloop API cannot do that step. See `docs/dotloop.md`.
 - If the signing path is `docusign + dotloop compliance upload`, send with DocuSign, then upload the signed package into the brokerage loop.
+- When DocuSign completes, save the signed files, set the deal Status to Signed, and draft the listing-agent email. Read that draft to the realtor. Send it only after an explicit approval: `python -m tc_agent approve-handoff <folder> --by "<agent name>"` and then `python -m tc_agent send-handoff <folder>`.
+- Check mail with `python -m tc_agent check-inbox`. A host routine may run `poll` and `check-inbox`, but it must not send anything. See `docs/email.md`.
 
 ## Counteroffers
 

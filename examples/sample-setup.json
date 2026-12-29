@@ -13,6 +13,8 @@
   "docusign_document_mode": "separate",
   "compliance_destination": "broker email",
   "dotloop_template_id": "",
+  "crm_provider": "local",
+  "email_provider": "dry-run",
   "required_forms_notes": "Initial offer uses the contract plus any conditional forms the agent confirms. Brokerage intake sheet is required at buyer signup once it has been mapped.",
   "preferences": "Earnest money held by the buyer broker unless a third party is named. Offer expires at 5:00 PM."
 }

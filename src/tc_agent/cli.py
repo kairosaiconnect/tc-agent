@@ -8,11 +8,15 @@ import sys
 from pathlib import Path
 
 from tc_agent.counteroffer import run_counter
+from tc_agent.crm.notion import setup_databases
+from tc_agent.crm.store import lookup_agent, lookup_client, set_deal_status, start_or_update_deal
 from tc_agent.dotloop import authorize_url, exchange_authorization_code as exchange_dotloop_code
 from tc_agent.dotloop_flow import upload_package
 from tc_agent.envfile import load_env
 from tc_agent.esign.docusign_auth import consent_url, exchange_authorization_code, request_jwt_token
 from tc_agent.grid import render_grid, render_page
+from tc_agent.handoff import approve_handoff, prepare_handoff, send_handoff
+from tc_agent.inbox_monitor import check_inbox
 from tc_agent.paths import repo_root
 from tc_agent.review import approve_checklist
 from tc_agent.send import send_for_signature
@@ -110,6 +114,37 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--compliance", action="store_true")
     p.add_argument("--dry-run", action="store_true")
 
+    p = sub.add_parser("crm-lookup-client", help="Look up a client by name")
+    p.add_argument("name")
+
+    p = sub.add_parser("crm-lookup-agent", help="Look up a listing agent by name")
+    p.add_argument("name")
+
+    p = sub.add_parser("crm-deal", help="Start or update a deal from a JSON file")
+    p.add_argument("deal_json")
+
+    p = sub.add_parser("crm-status", help="Update a deal status")
+    p.add_argument("address")
+    p.add_argument("status")
+
+    p = sub.add_parser("crm-setup-notion", help="Create the Clients, Agents, and Deals databases")
+    p.add_argument("--parent-page-id", default="")
+    p.add_argument("--dry-run", action="store_true")
+
+    p = sub.add_parser("prepare-handoff", help="Draft the listing-agent email with the signed package")
+    p.add_argument("folder")
+
+    p = sub.add_parser("approve-handoff", help="Record approval to email the listing agent")
+    p.add_argument("folder")
+    p.add_argument("--by", required=True)
+
+    p = sub.add_parser("send-handoff", help="Send the approved listing-agent email")
+    p.add_argument("folder")
+    p.add_argument("--dry-run", action="store_true")
+
+    p = sub.add_parser("check-inbox", help="Check the inbox for DocuSign notices and counters")
+    p.add_argument("--limit", type=int, default=20)
+
     args = parser.parse_args(argv)
     root = repo_root()
 
@@ -200,12 +235,42 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
             return 0
+        if args.cmd == "crm-lookup-client":
+            _print(lookup_client(args.name, root))
+            return 0
+        if args.cmd == "crm-lookup-agent":
+            _print(lookup_agent(args.name, root))
+            return 0
+        if args.cmd == "crm-deal":
+            _print(start_or_update_deal(json.loads(Path(args.deal_json).read_text()), root))
+            return 0
+        if args.cmd == "crm-status":
+            _print(set_deal_status(args.address, args.status, root))
+            return 0
+        if args.cmd == "crm-setup-notion":
+            _print(setup_databases(parent_page_id=args.parent_page_id, dry_run=args.dry_run))
+            return 0
+        if args.cmd == "prepare-handoff":
+            _print(prepare_handoff(Path(args.folder), root))
+            return 0
+        if args.cmd == "approve-handoff":
+            _print(approve_handoff(Path(args.folder), args.by))
+            return 0
+        if args.cmd == "send-handoff":
+            _print(send_handoff(Path(args.folder), dry_run=args.dry_run, root=root))
+            return 0
+        if args.cmd == "check-inbox":
+            _print(check_inbox(root, limit=args.limit))
+            return 0
     except PrepareError as exc:
         _print({"error": str(exc), **exc.payload})
         return 2
     except PermissionError as exc:
         _print({"error": str(exc)})
         return 3
+    except (KeyError, RuntimeError, ValueError, FileNotFoundError) as exc:
+        _print({"error": str(exc)})
+        return 4
     return 1
 
 

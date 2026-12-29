@@ -6,9 +6,13 @@ Prices and plan features change. Confirm the current plan on DocuSign's real est
 
 ## Which plan includes the API
 
-NAR members can use **DocuSign for REALTORS**. As listed by DocuSign in October 2026, that plan is **$20 per user per month billed annually** ($240 per user per year) or **$35 per user per month** on a monthly plan with no annual contract. It includes unlimited envelope sends, subject to DocuSign's Reasonable Use Policy. DocuSign's real estate plan comparison lists a developer account and industry-leading APIs as included on the REALTORS plan.
+NAR members can use **DocuSign for REALTORS**. As listed by DocuSign in October 2026, that plan is **$20 per user per month billed annually** ($240 per user per year) or **$35 per user per month** on a monthly plan with no annual contract. It includes unlimited envelope sends, subject to DocuSign's Reasonable Use Policy. DocuSign's US real estate pricing table lists a developer account and industry-leading APIs as included on the REALTORS plan.
 
-**Real Estate Starter** does not include a developer account or the API. Starter is listed at $10 per month billed annually, or $15 per month, with 5 envelope sends per month. Do not buy Starter if you want this pack to place tabs and send envelopes.
+**Real Estate Starter** does not include a developer account or the API. Starter is listed at $10 per month billed annually, or $15 per month, with 5 envelope sends per month.
+
+DocuSign's developer pricing FAQ says developer plans are specifically intended for developers and are priced based on API features and the volume of envelopes sent through API calls. The same FAQ says eSignature plans are designed for use with and through the DocuSign web app, DocuSign-built integrations, and partner-built integrations. Those two pages do not say the same thing about API sending on a real estate plan. Before you rely on a paid plan for live sends, confirm with DocuSign that the plan allows this integration to create and send envelopes through the API.
+
+The free developer sandbox works for testing. Developer-account envelopes are not valid for legal purposes.
 
 Association forms are available on Starter, Real Estate, REALTORS, and Enhanced plans, based on membership identification. DocuSign says those forms are available in the United States only, and not in every state.
 

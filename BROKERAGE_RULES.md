@@ -22,6 +22,8 @@ Set one path in `config/brokerage.yaml`:
 ## Hard rules
 
 - Never send a document for signature until the agent has reviewed the checklist and explicitly approved.
+- Never email the listing agent until the realtor explicitly approves that email.
+- On a voice call, an explicit spoken yes is required after the key terms are read back.
 - Never commit blank state or brokerage form PDFs.
 - Only signatures, initials, and dates are collected in DocuSign. Everything else is pre-filled.
 - Dotloop's Public API cannot place signature or date fields or send for signature.

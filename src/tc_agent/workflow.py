@@ -12,6 +12,7 @@ from tc_agent.field_map import load_field_map
 from tc_agent.filler import fill_pdf, pdf_has_acroform
 from tc_agent.offer import build_context, values_for_form
 from tc_agent.packages import resolve_package
+from tc_agent.crm.store import sync_status_for_folder
 from tc_agent.paths import repo_root, transactions_dir
 from tc_agent.review import build_checklist, review_form, write_checklist
 from tc_agent.setup_interview import setup_complete
@@ -145,6 +146,7 @@ def prepare_package(
     )
     # Keep a copy of the instruction next to drafts for the counteroffer loop.
     shutil.copyfile(folder / "offer.json", drafts / "offer.json")
+    sync_status_for_folder(folder, "Awaiting Review", root)
     return {
         "folder": str(folder),
         "drafts": outputs,

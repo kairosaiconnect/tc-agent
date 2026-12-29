@@ -23,6 +23,11 @@ dotloop:
   folder_name: "Offer package"
 compliance:
   destination: ""
+crm:
+  provider: local
+  local_path: crm/store.json
+email:
+  provider: dry-run
 preferences:
   notes: ""
   required_forms_notes: ""

@@ -19,6 +19,7 @@ transactions/**
 docusign_private_key*
 .docusign-token.json
 .dotloop-token.json
+crm/store.json
 
 # Python
 __pycache__/

@@ -1,0 +1,18 @@
+{
+  "Property Address": "123 Sample Street",
+  "client_name": "Alex Buyer",
+  "listing_agent_name": "Lee Lister",
+  "City": "Jackson",
+  "Zip": "39201",
+  "County": "Hinds",
+  "Legal Description": "Lot 4, Sample Subdivision",
+  "Year Built": 1998,
+  "Seller Name": "Sam Seller",
+  "Offer Price": 250000,
+  "Earnest Money": "1%",
+  "Closing Date": "2026-03-15",
+  "Seller Concessions": "3%",
+  "Offer Expiration": "2026-02-03",
+  "Status": "Drafting",
+  "Notes": "Demo deal for Alex Buyer and Jordan Buyer."
+}

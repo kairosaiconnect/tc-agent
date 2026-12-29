@@ -12,8 +12,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+from tc_agent.crm.store import sync_status_for_folder
 from tc_agent.dotloop_flow import fetch_updated_documents, upload_package
 from tc_agent.esign.base import get_provider
+from tc_agent.handoff import prepare_handoff
 from tc_agent.paths import repo_root, transactions_dir
 
 
@@ -53,6 +55,12 @@ def save_completed(folder: Path, provider_name: str, submission_id: str, root: P
             _notify(folder, "Uploaded the DocuSign-signed package to the Dotloop loop for compliance.")
         except Exception as exc:  # noqa: BLE001 — keep the signed files even if the compliance copy fails
             _notify(folder, f"Dotloop compliance upload failed: {exc}")
+    sync_status_for_folder(folder, "Signed", root or repo_root())
+    try:
+        prepare_handoff(folder, root or repo_root())
+        _notify(folder, "Listing-agent email drafted. It is not sent until the realtor approves it.")
+    except Exception as exc:  # noqa: BLE001
+        _notify(folder, f"Listing-agent draft was not prepared: {exc}")
     return [str(p) for p in paths]
 
 

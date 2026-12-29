@@ -1,0 +1,43 @@
+{
+  "clients": [
+    {
+      "id": "client-alex-buyer",
+      "Name": "Alex Buyer",
+      "Email": "alex.buyer@example.com",
+      "Phone": "601-555-0100",
+      "Co-Buyer Name": "Jordan Buyer",
+      "Co-Buyer Email": "jordan.buyer@example.com",
+      "Mailing Address": "10 Oak Street, Jackson, MS 39201",
+      "Client Type": "Buyer",
+      "Lender Name": "Sample Lending",
+      "Lender Email": "loans@example.com",
+      "Pre-Approval Amount": 275000,
+      "Status": "Active"
+    },
+    {
+      "id": "client-alexis-buyer",
+      "Name": "Alexis Buyer",
+      "Email": "alexis.buyer@example.com",
+      "Phone": "601-555-0101",
+      "Co-Buyer Name": "",
+      "Co-Buyer Email": "",
+      "Mailing Address": "22 Pine Street, Jackson, MS 39202",
+      "Client Type": "Buyer",
+      "Lender Name": "",
+      "Lender Email": "",
+      "Pre-Approval Amount": null,
+      "Status": "Active"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-lee-lister",
+      "Name": "Lee Lister",
+      "Brokerage": "Sample Listing Realty",
+      "Email": "lee.lister@example.com",
+      "Phone": "601-555-0177",
+      "License Number": "MS-L-00000"
+    }
+  ],
+  "deals": []
+}

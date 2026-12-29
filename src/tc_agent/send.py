@@ -10,6 +10,7 @@ from tc_agent.config_loader import find_map, load_brokerage, load_pack
 from tc_agent.dotloop_flow import upload_package
 from tc_agent.esign.base import get_provider
 from tc_agent.field_map import load_field_map
+from tc_agent.crm.store import sync_status_for_folder
 from tc_agent.paths import repo_root
 from tc_agent.review import require_approval
 from tc_agent.signed_docs import record_submission
@@ -85,6 +86,8 @@ def send_for_signature(
         sent_dir = folder / "sent"
         sent_dir.mkdir(exist_ok=True)
         (sent_dir / "esign-request.json").write_text(json.dumps(record, indent=2))
+        if not record["dry_run"]:
+            sync_status_for_folder(folder, "Out for Signature", root)
         return record
 
     documents = _spots_for_folder(folder, root)
@@ -121,4 +124,6 @@ def send_for_signature(
     sent_dir = folder / "sent"
     sent_dir.mkdir(exist_ok=True)
     (sent_dir / "esign-request.json").write_text(json.dumps(record, indent=2))
+    if not record["dry_run"]:
+        sync_status_for_folder(folder, "Out for Signature", root)
     return record
