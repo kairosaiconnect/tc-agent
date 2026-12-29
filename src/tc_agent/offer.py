@@ -64,6 +64,22 @@ def concession_amount(offer: dict[str, Any]) -> float | None:
     return number
 
 
+def joined_party_names(*names: Any) -> str:
+    """Join buyer names for a form line that has only one buyer blank."""
+    parts: list[str] = []
+    for name in names:
+        text = str(name or "").strip()
+        if text and text not in parts:
+            parts.append(text)
+    if not parts:
+        return ""
+    if len(parts) == 1:
+        return parts[0]
+    if len(parts) == 2:
+        return f"{parts[0]} and {parts[1]}"
+    return ", ".join(parts[:-1]) + ", and " + parts[-1]
+
+
 def brokerage_defaults(brokerage: dict[str, Any]) -> dict[str, Any]:
     agent = brokerage.get("agent") or {}
     firm = brokerage.get("brokerage") or {}
@@ -104,6 +120,8 @@ def build_context(offer: dict[str, Any], brokerage: dict[str, Any]) -> dict[str,
     ctx["county"] = _get(offer, "county")
     ctx["buyer_name"] = _get(offer, "buyer_name", "buyer")
     ctx["buyer_name_2"] = _get(offer, "buyer_name_2")
+    # Single buyer-name lines use both names. Signature print-name fields stay per signer.
+    ctx["buyer_party_names"] = joined_party_names(ctx["buyer_name"], ctx["buyer_name_2"])
     ctx["seller_name"] = _get(offer, "seller_name", "seller")
     ctx["seller_name_2"] = _get(offer, "seller_name_2")
     ctx["legal_description"] = _get(offer, "legal_description", "property_description")
@@ -146,7 +164,7 @@ def _f1(ctx: dict[str, Any]) -> dict[str, Any]:
     holder = ctx["earnest_holder"]
     tendered = ctx["earnest_amount"] is not None and not ctx["third_party_escrow"]
     values: dict[str, Any] = {
-        "buyer_name": ctx["buyer_name"],
+        "buyer_name": ctx["buyer_party_names"],
         "seller_name": ctx["seller_name"],
         "property_legal_1": ctx["legal_description"] or ctx["property_address"],
         "street_address": ctx["property_address"],
@@ -183,7 +201,7 @@ def _f1(ctx: dict[str, Any]) -> dict[str, Any]:
         "deed_general": ctx["deed_type"] in {"general_warranty", "general", ""},
         "deed_special": ctx["deed_type"] in {"special_warranty", "special"},
         "deed_quitclaim": ctx["deed_type"] in {"quitclaim"},
-        "vesting_names": ctx.get("vesting_names") or ctx["buyer_name"],
+        "vesting_names": ctx.get("vesting_names") or ctx["buyer_party_names"],
         "seller_contribution": bool(ctx["concession_fmt"]),
         "seller_contribution_amount": ctx["concession_fmt"],
         "possession_at_closing": ctx["possession"] in {"at_closing", "closing", ""},
@@ -251,7 +269,7 @@ def _f14(ctx: dict[str, Any]) -> dict[str, Any]:
         "counter_number": ctx.get("counter_number") or "1",
         "property_address_1": ctx["property_address"],
         "property_address_2": ", ".join(p for p in [ctx["city"], ctx.get("state_abbr") or "MS", ctx["zip"]] if p),
-        "buyer_name": ctx["buyer_name"],
+        "buyer_name": ctx["buyer_party_names"],
         "seller_name": ctx["seller_name"],
         "offer_date": (ctx.get("original_offer_date") and date_parts(ctx.get("original_offer_date"))["long"])
         or ctx["offer_date"]["long"],
@@ -283,7 +301,7 @@ def _f27(ctx: dict[str, Any]) -> dict[str, Any]:
 def _f10(ctx: dict[str, Any]) -> dict[str, Any]:
     return {
         "seller_name": ctx["seller_name"],
-        "buyer_name": ctx["buyer_name"],
+        "buyer_name": ctx["buyer_party_names"],
         "property": ", ".join(p for p in [ctx["property_address"], ctx["city"], ctx["county"]] if p),
         "offer_day": ctx["offer_date"]["long"],
         "offer_month_year": "",
@@ -308,7 +326,7 @@ def _mrec(ctx: dict[str, Any]) -> dict[str, Any]:
 def _f8a(ctx: dict[str, Any]) -> dict[str, Any]:
     expire = date_parts(ctx.get("agency_expires"))
     return {
-        "buyer_name": ctx["buyer_name"],
+        "buyer_name": ctx["buyer_party_names"],
         "buyer_address": ctx.get("buyer_address") or "",
         "buyer_phone_cell": ctx.get("buyer_phone") or "",
         "buyer_email": ctx.get("buyer_email") or "",
@@ -389,7 +407,7 @@ def _f48(ctx: dict[str, Any]) -> dict[str, Any]:
         "day": d["day"],
         "month": d["month"],
         "year": d["year"],
-        "buyer_name": ctx["buyer_name"],
+        "buyer_name": ctx["buyer_party_names"],
         "responsible_broker": ctx["buyer_brokerage"],
         "escrow_agent": ctx.get("escrow_agent") or "",
         "contract_date": d["long"],
@@ -403,7 +421,7 @@ def _f48(ctx: dict[str, Any]) -> dict[str, Any]:
 def _f50a(ctx: dict[str, Any]) -> dict[str, Any]:
     return {
         "amendment_number": ctx.get("amendment_number") or "1",
-        "buyer_name": ctx["buyer_name"],
+        "buyer_name": ctx["buyer_party_names"],
         "broker_name": ctx["buyer_brokerage"],
         "agreement_date": date_parts(ctx.get("agency_date"))["long"],
         "property_checked": bool(ctx["property_address"]),
@@ -415,6 +433,7 @@ def _f50a(ctx: dict[str, Any]) -> dict[str, Any]:
         "sign_month": ctx["offer_date"]["month"],
         "sign_year": ctx["offer_date"]["year"],
         "buyer_print": ctx["buyer_name"],
+        "buyer_print_2": ctx["buyer_name_2"],
         "broker_firm": ctx["buyer_brokerage"],
         "broker_print": ctx["buyer_agent"],
     }
@@ -440,7 +459,7 @@ def _addendum(ctx: dict[str, Any]) -> dict[str, Any]:
         "addendum_number": ctx.get("addendum_number") or "1",
         "contract_date": ctx["offer_date"]["long"],
         "seller_name": ctx["seller_name"],
-        "buyer_name": ctx["buyer_name"],
+        "buyer_name": ctx["buyer_party_names"],
         "property_address": ctx["property_address"],
     }
     for i in range(1, 16):
