@@ -29,7 +29,7 @@ For a typical agent who wants ongoing inbox checks and listing-agent email, IMAP
 
 - IMAP: `imap.gmail.com`, user = your Gmail address, password = the App Password
 - SMTP: `smtp.gmail.com`, port `587`, same user and App Password
-- Set `email.provider` to `imap` (sending then uses SMTP)
+- Set `email.provider` to `imap` (sending then uses SMTP). The everyday interview answer `use my Gmail` chooses this path.
 
 Google documents App Passwords at https://support.google.com/mail/answer/185833 and the Gmail IMAP/SMTP hosts at https://developers.google.com/workspace/gmail/imap/imap-smtp. Some Workspace accounts disable App Passwords. If yours does, use AgentMail or ask your admin.
 
@@ -49,7 +49,7 @@ The Gmail API path in this pack accepts only a raw `GMAIL_ACCESS_TOKEN`. It does
    - `https://www.googleapis.com/auth/gmail.readonly`
    - `https://www.googleapis.com/auth/gmail.send`
 8. In Step 2, click **Exchange authorization code for tokens**.
-9. Copy the `access_token` value into `GMAIL_ACCESS_TOKEN` in `.env`. Do not commit that file. Do not paste the token into chat.
+9. Put the `access_token` value in `GMAIL_ACCESS_TOKEN` in `.env`. Do not commit that file. Do not paste the token into chat.
 10. Set `email.provider` to `gmail` or set `EMAIL_PROVIDER=gmail`.
 
 When the token expires, Gmail calls fail until you paste a new access token. The Playground can mint another token from the refresh token, but this pack never reads that refresh token. For day-to-day use, switch to IMAP/SMTP or AgentMail.

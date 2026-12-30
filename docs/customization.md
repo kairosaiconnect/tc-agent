@@ -1,6 +1,6 @@
 # Customize this pack for your brokerage
 
-Fork the repository. Each brokerage should keep its own fork, because required forms, private forms, compliance steps, and signing paths differ.
+Each brokerage should keep its own copy, because required forms, private forms, compliance steps, and signing paths differ. The assistant can make that copy if the realtor asks.
 
 ## Files the assistant always reads
 
@@ -15,7 +15,7 @@ Fork the repository. Each brokerage should keep its own fork, because required f
 
 ## Setup interview
 
-On first run, `setup_complete` in `config/brokerage.yaml` is false. The assistant in `SKILL.md` asks:
+On first run, `setup_complete` in `config/brokerage.yaml` is false. The assistant follows the full first-run setup in `SKILL.md`. During the interview it asks, skipping questions that do not apply and allowing optional items to be skipped:
 
 - state and brokerage
 - agent name, license, phone, and email
@@ -24,7 +24,7 @@ On first run, `setup_complete` in `config/brokerage.yaml` is false. The assistan
 - where signed files go for the broker or Dotloop
 - signing path: `docusign`, `dotloop`, or `docusign + dotloop compliance upload`
 - CRM provider: local JSON or Notion
-- email provider: dry-run, Gmail, IMAP, or AgentMail
+- email provider: skip for now, use my Gmail, use my email account, or AgentMail
 - preferences such as earnest-money holder and offer expiration
 
 Answers are written into the config and `BROKERAGE_RULES.md`. Rerun the interview anytime, or edit the files directly.

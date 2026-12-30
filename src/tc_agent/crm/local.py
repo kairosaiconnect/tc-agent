@@ -1,4 +1,4 @@
-"""Local JSON CRM for demos and tests."""
+"""Local JSON CRM. A missing file starts as an empty store."""
 
 from __future__ import annotations
 

@@ -17,6 +17,7 @@ The realtor talks to the host AI. The host AI runs the commands in this repo. Th
 - Ask only for required fields that are still missing.
 - Look up the client before asking for contact details that are already in the CRM.
 - If a client or listing-agent name matches more than one record, read the choices and ask which one.
+- If the lookup finds nobody, ask for the missing details and save the person with `crm-add-client` or `crm-add-agent`.
 - Confirm the property address, price, earnest money, closing date, concessions, and expiration before drafting.
 - Read the key terms back before asking for approval.
 - Do not send for signature, and do not email the listing agent, until the realtor gives an explicit spoken approval.

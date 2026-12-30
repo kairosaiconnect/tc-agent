@@ -17,11 +17,19 @@ from tc_agent.paths import repo_root, transactions_dir
 from tc_agent.slug import address_slug
 
 
+def crm_provider_name(provider: str | None = None) -> str:
+    """Return the CRM provider. A blank CRM_PROVIDER leaves brokerage.yaml in charge."""
+    env_name = (os.environ.get("CRM_PROVIDER") or "").strip().lower()
+    if env_name:
+        return env_name
+    return (provider or "local").strip().lower() or "local"
+
+
 def get_store(root: Path | None = None):
     root = root or repo_root()
     brokerage = load_brokerage(root)
     crm = brokerage.get("crm") or {}
-    provider = str(os.environ.get("CRM_PROVIDER") or crm.get("provider") or "local").strip().lower()
+    provider = crm_provider_name(crm.get("provider"))
     if provider == "notion":
         return NotionStore()
     path = Path(crm.get("local_path") or "crm/store.json")
@@ -36,6 +44,39 @@ def lookup_client(name: str, root: Path | None = None) -> dict[str, Any]:
 
 def lookup_agent(name: str, root: Path | None = None) -> dict[str, Any]:
     return lookup_by_name(name, get_store(root).list_agents())
+
+
+def _clean_record(payload: dict[str, Any], allowed: tuple[str, ...], required: str) -> dict[str, Any]:
+    record = {}
+    for key in allowed:
+        if key in payload and payload[key] not in (None, ""):
+            record[key] = payload[key]
+        snake = key.lower().replace(" ", "_").replace("-", "_")
+        if snake in payload and payload[snake] not in (None, "") and key not in record:
+            record[key] = payload[snake]
+    name = str(record.get(required) or payload.get("name") or "").strip()
+    if not name:
+        raise ValueError(f"A record needs {required}")
+    record[required] = name
+    return record
+
+
+def add_client(payload: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
+    from tc_agent.crm.schema import CLIENT_PROPERTIES
+
+    record = _clean_record(payload, tuple(CLIENT_PROPERTIES), "Name")
+    record.setdefault("Client Type", "Buyer")
+    record.setdefault("Status", "Active")
+    saved = get_store(root).upsert_client(record)
+    return {"saved": True, "client": saved}
+
+
+def add_agent(payload: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
+    from tc_agent.crm.schema import AGENT_PROPERTIES
+
+    record = _clean_record(payload, tuple(AGENT_PROPERTIES), "Name")
+    saved = get_store(root).upsert_agent(record)
+    return {"saved": True, "agent": saved}
 
 
 def _resolve(lookup: dict[str, Any], label: str) -> dict[str, Any]:
