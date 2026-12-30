@@ -131,8 +131,38 @@ def test_apply_setup_accepts_grouped_and_everyday_answers(tmp_path: Path):
 
 def test_email_choices_use_everyday_words():
     assert normalize_email_provider("skip for now") == "dry-run"
-    assert normalize_email_provider("use my Gmail") == "gmail"
+    assert normalize_email_provider("use my Gmail") == "imap"
     assert normalize_email_provider("use my email account") == "imap"
+    assert normalize_email_provider("gmail") == "gmail"
+    assert normalize_email_provider("gmail api") == "gmail"
+
+
+def test_unrecognized_email_choice_is_rejected(tmp_path: Path):
+    try:
+        normalize_email_provider("carrier pigeon")
+        raise AssertionError("unknown email choice should be rejected")
+    except ValueError as exc:
+        assert "not recognized" in str(exc).lower()
+    root = make_repo(tmp_path)
+    try:
+        apply_answers(
+            {
+                "agent_name": "Alex Agent",
+                "agent_license": "MS-1",
+                "agent_phone": "601-555-0100",
+                "agent_email": "alex@example.com",
+                "state": "Mississippi",
+                "brokerage_name": "Sample Brokerage",
+                "brokerage_address": "1 Main",
+                "brokerage_license": "B-1",
+                "brokerage_phone": "601-555-0199",
+                "email_provider": "carrier pigeon",
+            },
+            root,
+        )
+        raise AssertionError("apply-setup should reject an unknown email choice")
+    except ValueError as exc:
+        assert "not recognized" in str(exc).lower()
 
 
 def test_cleanup_sample_removes_only_the_sample_folder(tmp_path: Path):

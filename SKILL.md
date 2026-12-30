@@ -77,7 +77,7 @@ Then ask only what is still needed:
 
 - Does the brokerage require Dotloop, or should packages go out with DocuSign? Default: DocuSign.
 - Should client records stay on this computer, or in Notion? Default: on this computer.
-- For inbox checks and the listing-agent email: skip for now, use my Gmail, use my email account, or use AgentMail? Default: skip for now.
+- For inbox checks and the listing-agent email: skip for now, use my Gmail, use my email account, or use AgentMail? Default: skip for now. If the answer is not one of those choices, ask again. Do not treat an unknown answer as skip.
 - Does the brokerage require extra forms, or a different list? Optional. If skipped, keep `config/packages.yaml`.
 - Any other preferences, such as compensation percent, earnest-money holder, or offer expiration? Optional.
 
@@ -93,7 +93,7 @@ Write the answers to a JSON file and run `python -m tc_agent apply-setup <answer
 - `email_provider`
 - optional: `compensation_percent`, `docusign_document_mode`, `compliance_destination`, `dotloop_template_id`, `required_forms_notes`, `preferences`
 
-Skipped optional keys can be left out. `apply-setup` fills the defaults. You may also nest `agent` and `brokerage` objects. Everyday answers such as `skip for now` or `use my Gmail` are accepted.
+Skipped optional keys can be left out. `apply-setup` fills the defaults. You may also nest `agent` and `brokerage` objects. Everyday answers such as `skip for now` or `use my Gmail` are accepted. `use my Gmail` is stored as the IMAP/SMTP path. Write `gmail` only when the realtor explicitly asks for the short-lived Gmail token test. An unrecognized email answer is rejected.
 
 You can print the question list with `python -m tc_agent interview-questions`. Tell the realtor they can rerun this interview or edit the files anytime.
 
@@ -120,7 +120,18 @@ After the interview, set up only the connections they chose. Walk one step at a 
 **Email**:
 
 - If they chose skip for now, stop here for email. Drafts stay on the computer. Nothing is sent.
-- If they chose Gmail, their email account, or AgentMail, follow `docs/email.md` one step at a time. They create any App Password or inbox the chosen option needs. Store the values with secure secret entry or in `.env`. Leave `EMAIL_PROVIDER` blank so the interview choice is used.
+- If they chose use my Gmail, use the practical IMAP/SMTP path in `docs/email.md`, not the short-lived Gmail token. Walk them through creating a Gmail App Password one step at a time: turn on 2-Step Verification, create an App Password, then store these values with secure secret entry or in `.env`:
+  - `IMAP_HOST=imap.gmail.com`
+  - `IMAP_USER` = their Gmail address
+  - `IMAP_PASSWORD` = the App Password
+  - `SMTP_HOST=smtp.gmail.com`
+  - `SMTP_PORT=587`
+  - `SMTP_USER` = their Gmail address
+  - `SMTP_PASSWORD` = the same App Password
+  Save `email_provider` as `imap`. Leave `EMAIL_PROVIDER` blank so that choice is used.
+- If they chose use my email account, follow `docs/email.md` for that mailbox. Store the IMAP and SMTP values the same way.
+- If they chose AgentMail, follow `docs/email.md` and store `AGENTMAIL_API_KEY` and `AGENTMAIL_INBOX_ID`.
+- Keep the token-based `gmail` provider only when they explicitly ask for that short test. That token expires in about an hour.
 - Live email can wait until after the practice run.
 
 **Dotloop**, only if the signing path uses Dotloop:

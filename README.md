@@ -5,7 +5,7 @@ TC Agent helps a real estate agent prepare transaction forms. You describe the d
 Copy this prompt and give it to your AI assistant:
 
 ```
-Install tc-agent from https://github.com/kairosaiconnect/tc-agent and walk me through first-time setup. Follow SKILL.md. You do the installing, the virtual environment, the .env file, placing my blank forms, the readiness check, and a practice run. Ask me only for my blank forms, the setup questions, and any account steps I must do myself. Ask one question at a time. Never ask me to paste passwords, API keys, or tokens into this chat. If you cannot run commands on a computer, say so and stop.
+Install tc-agent from https://github.com/kairosaiconnect/tc-agent and walk me through first-time setup. Follow SKILL.md. You do the installing, the virtual environment, the .env file, placing my blank forms, the readiness check, and a practice run. Ask me only for my blank forms, the setup questions, and any account steps I must do myself. Ask for my own details together, and the brokerage details together. Never ask me to paste passwords, API keys, or tokens into this chat. If you cannot run commands on a computer, say so and stop.
 ```
 
 This only works if that assistant can run commands on a computer and keep files there. Grok Bot, Cursor, Claude Code, and similar coding agents can. A chat window that can only talk, such as many ChatGPT or Claude Project sessions, cannot install this pack. If the assistant cannot run commands, it should say so plainly. Do not treat a chat-only session as a finished install.
@@ -37,17 +37,16 @@ You do not need to paste any password or key into chat.
 
 ## First-time setup
 
-This is not a 10-minute install. Gathering your blank forms and any DocuSign, Notion, or email accounts takes as long as those accounts take. The assistant should walk the whole path in order:
+This is not a 10-minute install. Gathering your blank forms and any DocuSign, Notion, or email accounts takes as long as those accounts take. Here is what happens, and what you will be asked to do:
 
-1. Check that it can run commands. If it cannot, stop and say so.
-2. Clone or open the repository, create a virtual environment, and install dependencies. Make a brokerage copy only if you ask for one.
-3. Copy `.env.example` to `.env`. Leave `CRM_PROVIDER` and `EMAIL_PROVIDER` blank so the interview choices take effect. If the assistant runs on a remote computer you cannot open, use that host's secure secret entry and let the assistant wire the values up without showing them.
-4. Ask which state you are licensed in, before collecting forms.
-5. Ask you for your blank forms. For Mississippi, rename and place them. For another state, offer to help map the forms, then check placement in the practice run. Do not commit those PDFs.
-6. Finish the setup interview. Collect your details together, and the brokerage details together. Skip questions that do not apply. Use defaults unless you ask to change them.
-7. Walk each chosen connection one step at a time: DocuSign, local records or Notion, email, and Dotloop only if needed.
-8. Run `python -m tc_agent setup-status` and tell you what is ready and what is missing.
-9. Do a practice run with the sample offer. Nothing is sent. Afterward, offer to clean up the sample transaction.
+1. The assistant checks that it can work on a computer. If it cannot, it should say so and stop.
+2. The assistant installs the tools. You do not need to type the install commands.
+3. The assistant asks which state you are licensed in.
+4. You hand over your blank forms. If you are in Mississippi, the assistant places them. If you are in another state, the assistant offers to help map them.
+5. The assistant asks for your name, license, phone, and email together, then your brokerage details together. You can skip optional items. Common defaults are used unless you ask to change them.
+6. If you want live signing, client records in Notion, or live email, the assistant walks you through those account steps one at a time. You create or approve the accounts. You do not paste passwords or keys into chat.
+7. The assistant checks what is ready and tells you what is still missing.
+8. You review a practice offer that uses fake names. Nothing is sent. Afterward, the assistant offers to clean up those practice files.
 
 Give the assistant `SKILL.md`. Assistants do not load that file automatically. Platform notes:
 

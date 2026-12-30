@@ -24,7 +24,7 @@ On first run, `setup_complete` in `config/brokerage.yaml` is false. The assistan
 - where signed files go for the broker or Dotloop
 - signing path: `docusign`, `dotloop`, or `docusign + dotloop compliance upload`
 - CRM provider: local JSON or Notion
-- email provider: dry-run, Gmail, IMAP, or AgentMail
+- email provider: skip for now, use my Gmail, use my email account, or AgentMail
 - preferences such as earnest-money holder and offer expiration
 
 Answers are written into the config and `BROKERAGE_RULES.md`. Rerun the interview anytime, or edit the files directly.

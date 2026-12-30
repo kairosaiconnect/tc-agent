@@ -126,13 +126,19 @@ def normalize_email_provider(value: Any) -> str:
         return "dry-run"
     if "agentmail" in raw or "agent mail" in raw:
         return "agentmail"
-    if "gmail" in raw:
+    # The token-based Gmail API path is only for an explicit short test.
+    if raw in {"gmail", "gmail api", "gmail-api", "gmail token", "gmail access token"}:
         return "gmail"
+    if "gmail" in raw:
+        return "imap"
     if "imap" in raw or "smtp" in raw or "my email" in raw or "email account" in raw or "inbox" in raw:
         return "imap"
-    if raw in {"dry-run", "gmail", "imap", "smtp", "agentmail"}:
-        return raw
-    return "dry-run"
+    if raw in {"imap", "smtp"}:
+        return "imap"
+    raise ValueError(
+        "Email choice not recognized. Use skip for now, use my Gmail, use my email account, "
+        "AgentMail, or the explicit gmail token provider for a short test."
+    )
 
 
 def _flatten_answers(answers: dict[str, Any]) -> dict[str, Any]:

@@ -29,7 +29,7 @@ For a typical agent who wants ongoing inbox checks and listing-agent email, IMAP
 
 - IMAP: `imap.gmail.com`, user = your Gmail address, password = the App Password
 - SMTP: `smtp.gmail.com`, port `587`, same user and App Password
-- Set `email.provider` to `imap` (sending then uses SMTP)
+- Set `email.provider` to `imap` (sending then uses SMTP). The everyday interview answer `use my Gmail` chooses this path.
 
 Google documents App Passwords at https://support.google.com/mail/answer/185833 and the Gmail IMAP/SMTP hosts at https://developers.google.com/workspace/gmail/imap/imap-smtp. Some Workspace accounts disable App Passwords. If yours does, use AgentMail or ask your admin.
 
