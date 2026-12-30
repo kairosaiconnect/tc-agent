@@ -7,6 +7,8 @@ name = "tc-agent"
 version = "1.0.0"
 description = "Portable Transaction Coordinator agent pack for real estate agents"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
   "pymupdf>=1.24",

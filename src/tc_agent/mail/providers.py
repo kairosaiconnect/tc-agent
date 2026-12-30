@@ -308,13 +308,10 @@ def get_inbox(provider: str | None = None):
 
 def get_sender(provider: str | None = None):
     name = (os.environ.get("EMAIL_PROVIDER") or provider or "dry-run").strip().lower()
-    agentmail = AgentMailSender()
-    # AgentMail is the send path when its key and inbox are set, including hosts that block SMTP.
-    # An explicit Gmail provider still sends through Gmail.
-    if agentmail.configured() and name != "gmail":
-        return agentmail
     if name == "gmail":
         return GmailSender()
-    if name in {"imap", "smtp", "agentmail"}:
+    if name == "agentmail":
+        return AgentMailSender()
+    if name in {"imap", "smtp"}:
         return SmtpSender()
     return DryRunSender()

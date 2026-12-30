@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from tc_agent.counteroffer import run_counter
 from tc_agent.crm.notion import setup_databases
@@ -30,6 +31,16 @@ def _print(data: object) -> None:
         print(json.dumps(data, indent=2))
     else:
         print(data)
+
+
+def _read_json(path_str: str) -> Any:
+    path = Path(path_str)
+    if not path.is_file():
+        raise FileNotFoundError(f"Input file not found: {path}")
+    try:
+        return json.loads(path.read_text())
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Input file is not valid JSON: {path}") from exc
 
 
 def _signers(raw_signers: list[str]) -> list[dict[str, str]]:
@@ -150,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         if args.cmd == "prepare-offer":
-            offer = json.loads(Path(args.offer_json).read_text())
+            offer = _read_json(args.offer_json)
             result = prepare_package(offer, root=root, step=args.step)
             _print(result)
             return 0
@@ -194,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
             _print(QUESTIONS)
             return 0
         if args.cmd == "apply-setup":
-            answers = json.loads(Path(args.answers_json).read_text())
+            answers = _read_json(args.answers_json)
             _print(apply_answers(answers, root))
             return 0
         if args.cmd == "poll":
@@ -243,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
             _print(lookup_agent(args.name, root))
             return 0
         if args.cmd == "crm-deal":
-            _print(start_or_update_deal(json.loads(Path(args.deal_json).read_text()), root))
+            _print(start_or_update_deal(_read_json(args.deal_json), root))
             return 0
         if args.cmd == "crm-status":
             _print(set_deal_status(args.address, args.status, root))
@@ -269,7 +280,7 @@ def main(argv: list[str] | None = None) -> int:
     except PermissionError as exc:
         _print({"error": str(exc)})
         return 3
-    except (KeyError, RuntimeError, ValueError, FileNotFoundError) as exc:
+    except (KeyError, RuntimeError, ValueError, FileNotFoundError, OSError) as exc:
         _print({"error": str(exc)})
         return 4
     return 1

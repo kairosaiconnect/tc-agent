@@ -5,7 +5,7 @@ import pytest
 
 from tc_agent.crm.store import start_or_update_deal
 from tc_agent.handoff import approve_handoff, prepare_handoff, send_handoff
-from tc_agent.mail.providers import AgentMailSender, ImapInbox, SmtpSender, get_sender
+from tc_agent.mail.providers import AgentMailSender, DryRunSender, GmailSender, ImapInbox, SmtpSender, get_sender
 from tests.helpers import make_repo
 from tests.test_crm_and_handoff import _seed
 
@@ -47,14 +47,18 @@ def test_agentmail_sender_posts_body_and_pdf_attachment(tmp_path: Path, monkeypa
     assert base64.b64decode(attachment["content"]) == b"%PDF-signed-package"
 
 
-def test_get_sender_prefers_agentmail_over_smtp(monkeypatch):
-    monkeypatch.setenv("EMAIL_PROVIDER", "smtp")
-    monkeypatch.delenv("AGENTMAIL_API_KEY", raising=False)
-    monkeypatch.delenv("AGENTMAIL_INBOX_ID", raising=False)
-    assert isinstance(get_sender("smtp"), SmtpSender)
+def test_get_sender_respects_configured_provider(monkeypatch):
+    monkeypatch.delenv("EMAIL_PROVIDER", raising=False)
     monkeypatch.setenv("AGENTMAIL_API_KEY", "am_test_key")
     monkeypatch.setenv("AGENTMAIL_INBOX_ID", "inbox_123")
-    assert isinstance(get_sender("smtp"), AgentMailSender)
+    assert isinstance(get_sender("dry-run"), DryRunSender)
+    assert isinstance(get_sender("smtp"), SmtpSender)
+    assert isinstance(get_sender("imap"), SmtpSender)
+    assert isinstance(get_sender("gmail"), GmailSender)
+    assert isinstance(get_sender("agentmail"), AgentMailSender)
+    monkeypatch.setenv("EMAIL_PROVIDER", "dry-run")
+    assert isinstance(get_sender("agentmail"), DryRunSender)
+    monkeypatch.setenv("EMAIL_PROVIDER", "agentmail")
     assert isinstance(get_sender("dry-run"), AgentMailSender)
 
 
@@ -75,12 +79,15 @@ def test_send_handoff_uses_agentmail_only_after_approval(tmp_path: Path, monkeyp
     signed.mkdir(exist_ok=True)
     (signed / "combined-signed.pdf").write_bytes(b"%PDF-signed")
     prepare_handoff(folder, root)
+    brokerage = (root / "config" / "brokerage.yaml").read_text()
+    (root / "config" / "brokerage.yaml").write_text(brokerage + "email:\n  provider: agentmail\n")
     calls = []
 
     def fake_http(method, url, headers=None, payload=None, timeout=60):
         calls.append(url)
         return {"message_id": "msg_approved", "thread_id": "thd_approved"}
 
+    monkeypatch.delenv("EMAIL_PROVIDER", raising=False)
     monkeypatch.setenv("AGENTMAIL_API_KEY", "am_test_key")
     monkeypatch.setenv("AGENTMAIL_INBOX_ID", "inbox_123")
     monkeypatch.setattr("tc_agent.mail.providers.http_json", fake_http)

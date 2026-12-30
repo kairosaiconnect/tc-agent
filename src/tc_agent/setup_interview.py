@@ -32,7 +32,7 @@ QUESTIONS = [
     {"id": "compliance_destination", "prompt": "Where do signed files go for brokerage compliance? (example: Dotloop, broker email, or none)"},
     {"id": "dotloop_template_id", "prompt": "If the brokerage uses a Dotloop loop template, what is the template id? (optional)"},
     {"id": "crm_provider", "prompt": "Where should client, agent, and deal records live: local JSON for a demo, or Notion?"},
-    {"id": "email_provider", "prompt": "How should the agent check mail and send the listing-agent email: dry-run, gmail, or imap?"},
+    {"id": "email_provider", "prompt": "How should the agent check mail and send the listing-agent email: dry-run, gmail, imap, or agentmail?"},
     {"id": "required_forms_notes", "prompt": "Which forms does your brokerage require at buyer signup, initial offer, counter, and amendment? Note any private brokerage forms."},
     {"id": "preferences", "prompt": "Any other preferences? (default earnest holder, inspection days, offer expiration time)"},
 ]

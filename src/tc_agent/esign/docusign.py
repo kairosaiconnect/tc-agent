@@ -128,6 +128,11 @@ class DocuSignProvider(ESignProvider):
                 role = spot.get("role") or (signers[0].get("role") if signers else "Buyer")
                 recipient_id = role_ids.get(role) or role_ids.get(str(role).lower())
                 if not recipient_id:
+                    if spot.get("required", True):
+                        raise ValueError(
+                            f"Missing signer for required role {role}. "
+                            "A send cannot go out with a required signature, initial, or date left off."
+                        )
                     continue
                 tab: dict[str, Any] = {
                     "documentId": str(doc_index),
