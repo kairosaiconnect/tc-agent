@@ -1,6 +1,6 @@
 # Customize this pack for your brokerage
 
-Fork the repository. Each brokerage should keep its own fork, because required forms, private forms, compliance steps, and signing paths differ.
+Each brokerage should keep its own copy, because required forms, private forms, compliance steps, and signing paths differ. The assistant can make that copy if the realtor asks.
 
 ## Files the assistant always reads
 

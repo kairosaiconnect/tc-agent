@@ -46,6 +46,39 @@ def lookup_agent(name: str, root: Path | None = None) -> dict[str, Any]:
     return lookup_by_name(name, get_store(root).list_agents())
 
 
+def _clean_record(payload: dict[str, Any], allowed: tuple[str, ...], required: str) -> dict[str, Any]:
+    record = {}
+    for key in allowed:
+        if key in payload and payload[key] not in (None, ""):
+            record[key] = payload[key]
+        snake = key.lower().replace(" ", "_").replace("-", "_")
+        if snake in payload and payload[snake] not in (None, "") and key not in record:
+            record[key] = payload[snake]
+    name = str(record.get(required) or payload.get("name") or "").strip()
+    if not name:
+        raise ValueError(f"A record needs {required}")
+    record[required] = name
+    return record
+
+
+def add_client(payload: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
+    from tc_agent.crm.schema import CLIENT_PROPERTIES
+
+    record = _clean_record(payload, tuple(CLIENT_PROPERTIES), "Name")
+    record.setdefault("Client Type", "Buyer")
+    record.setdefault("Status", "Active")
+    saved = get_store(root).upsert_client(record)
+    return {"saved": True, "client": saved}
+
+
+def add_agent(payload: dict[str, Any], root: Path | None = None) -> dict[str, Any]:
+    from tc_agent.crm.schema import AGENT_PROPERTIES
+
+    record = _clean_record(payload, tuple(AGENT_PROPERTIES), "Name")
+    saved = get_store(root).upsert_agent(record)
+    return {"saved": True, "agent": saved}
+
+
 def _resolve(lookup: dict[str, Any], label: str) -> dict[str, Any]:
     if lookup.get("status") == "found":
         return lookup["record"]

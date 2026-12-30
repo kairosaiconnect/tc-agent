@@ -10,7 +10,8 @@ from typing import Any
 
 from tc_agent.counteroffer import run_counter
 from tc_agent.crm.notion import setup_databases
-from tc_agent.crm.store import lookup_agent, lookup_client, set_deal_status, start_or_update_deal
+from tc_agent.crm.store import add_agent, add_client, lookup_agent, lookup_client, set_deal_status, start_or_update_deal
+from tc_agent.sample_cleanup import cleanup_sample
 from tc_agent.dotloop import authorize_url, exchange_authorization_code as exchange_dotloop_code
 from tc_agent.dotloop_flow import upload_package
 from tc_agent.envfile import load_env
@@ -133,6 +134,29 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("crm-lookup-agent", help="Look up a listing agent by name")
     p.add_argument("name")
 
+    p = sub.add_parser("crm-add-client", help="Save a client in the local or Notion store")
+    p.add_argument("--name", required=True)
+    p.add_argument("--email", default="")
+    p.add_argument("--phone", default="")
+    p.add_argument("--co-buyer-name", default="")
+    p.add_argument("--co-buyer-email", default="")
+    p.add_argument("--mailing-address", default="")
+    p.add_argument("--client-type", default="Buyer")
+    p.add_argument("--lender-name", default="")
+    p.add_argument("--lender-email", default="")
+    p.add_argument("--preapproval", default="")
+    p.add_argument("--json", dest="record_json", default="", help="Optional JSON file with client fields")
+
+    p = sub.add_parser("crm-add-agent", help="Save a listing agent in the local or Notion store")
+    p.add_argument("--name", required=True)
+    p.add_argument("--brokerage", default="")
+    p.add_argument("--email", default="")
+    p.add_argument("--phone", default="")
+    p.add_argument("--license", default="")
+    p.add_argument("--json", dest="record_json", default="", help="Optional JSON file with agent fields")
+
+    sub.add_parser("cleanup-sample", help="Remove the sample practice transaction after the realtor agrees")
+
     p = sub.add_parser("crm-deal", help="Start or update a deal from a JSON file")
     p.add_argument("deal_json")
 
@@ -254,6 +278,40 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.cmd == "crm-lookup-agent":
             _print(lookup_agent(args.name, root))
+            return 0
+        if args.cmd == "crm-add-client":
+            payload = _read_json(args.record_json) if args.record_json else {}
+            payload.update(
+                {
+                    "Name": args.name,
+                    "Email": args.email,
+                    "Phone": args.phone,
+                    "Co-Buyer Name": args.co_buyer_name,
+                    "Co-Buyer Email": args.co_buyer_email,
+                    "Mailing Address": args.mailing_address,
+                    "Client Type": args.client_type,
+                    "Lender Name": args.lender_name,
+                    "Lender Email": args.lender_email,
+                    "Pre-Approval Amount": args.preapproval,
+                }
+            )
+            _print(add_client(payload, root))
+            return 0
+        if args.cmd == "crm-add-agent":
+            payload = _read_json(args.record_json) if args.record_json else {}
+            payload.update(
+                {
+                    "Name": args.name,
+                    "Brokerage": args.brokerage,
+                    "Email": args.email,
+                    "Phone": args.phone,
+                    "License Number": args.license,
+                }
+            )
+            _print(add_agent(payload, root))
+            return 0
+        if args.cmd == "cleanup-sample":
+            _print(cleanup_sample(root))
             return 0
         if args.cmd == "crm-deal":
             _print(start_or_update_deal(_read_json(args.deal_json), root))

@@ -6,7 +6,7 @@ Many ChatGPT sessions can talk about the deal but cannot run commands or keep a 
 
 If the ChatGPT session can run commands and keep files:
 
-1. Fork this repository, clone it, and keep it in a folder ChatGPT can read.
+1. Clone this repository, or make a brokerage copy if you asked for one, and keep it in a folder ChatGPT can read.
 2. Create a Project or a custom GPT for your brokerage.
 3. Paste the contents of `SKILL.md` into the Project instructions or the custom GPT instructions.
 4. Upload or attach `BROKERAGE_RULES.md`, `config/brokerage.yaml`, `config/packages.yaml`, and `config/brokerage-forms.yaml`.

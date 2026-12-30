@@ -2,7 +2,7 @@
 
 The client store is pluggable. `crm.provider` in `config/brokerage.yaml` is `local` or `notion`. The setup interview writes that value. Leave `CRM_PROVIDER` blank in `.env` so that choice takes effect. If `CRM_PROVIDER` is set to a non-empty value, the environment overrides `config/brokerage.yaml`.
 
-Local JSON is for demos and tests. Copy `examples/crm-demo.json` to `crm/store.json`.
+Local JSON starts empty. Add a client with `python -m tc_agent crm-add-client --name "Alex Buyer"` and a listing agent with `python -m tc_agent crm-add-agent --name "Lee Lister"`. `examples/crm-demo.json` is for tests only. Do not copy those demo clients into a real store.
 
 Notion uses the Notion API. Set:
 
@@ -52,7 +52,9 @@ The setup command creates Clients and Agents first, then Deals with relations to
 
 ```bash
 python3 -m tc_agent crm-lookup-client "Alex Buyer"
+python3 -m tc_agent crm-add-client --name "Alex Buyer" --email "alex.buyer@example.com"
 python3 -m tc_agent crm-lookup-agent "Lee Lister"
+python3 -m tc_agent crm-add-agent --name "Lee Lister" --email "lee.lister@example.com"
 python3 -m tc_agent crm-deal examples/sample-deal.json
 python3 -m tc_agent crm-status "123 Sample Street" "Awaiting Review"
 ```

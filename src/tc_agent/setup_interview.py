@@ -36,7 +36,7 @@ QUESTIONS = [
     },
     {
         "id": "signing_path",
-        "prompt": "Should packages go out with DocuSign, Dotloop, or DocuSign plus a Dotloop compliance upload?",
+        "prompt": "Does your brokerage require Dotloop, or should packages go out with DocuSign?",
         "required": True,
         "default": "docusign",
         "note": "DocuSign is the usual choice. Use a Dotloop path only if the brokerage requires Dotloop.",
@@ -45,8 +45,9 @@ QUESTIONS = [
         "id": "docusign_document_mode",
         "prompt": "For DocuSign, send the package as separate documents or one merged PDF?",
         "default": "separate",
-        "skip_unless": "signing path uses DocuSign",
         "skip_ok": True,
+        "ask_only_if_requested": True,
+        "note": "Use separate unless the realtor asks to change it.",
     },
     {
         "id": "compliance_destination",
@@ -73,10 +74,10 @@ QUESTIONS = [
     },
     {
         "id": "email_provider",
-        "prompt": "For inbox checks and the listing-agent email, start with dry-run, or use Gmail, IMAP, or AgentMail?",
-        "default": "dry-run",
+        "prompt": "For inbox checks and the listing-agent email, skip for now, use my Gmail, use my email account, or use AgentMail?",
+        "default": "skip for now",
         "skip_ok": True,
-        "note": "Dry-run writes drafts and sends nothing. Live email can wait until after the practice run.",
+        "note": "Skip for now keeps drafts on this computer and sends nothing. Live email can wait until after the practice run.",
     },
     {
         "id": "required_forms_notes",
@@ -111,22 +112,51 @@ def normalize_crm_provider(value: Any) -> str:
 
 def normalize_email_provider(value: Any) -> str:
     raw = str(value or "dry-run").strip().lower().replace("_", "-")
-    if raw in {"", "dry-run", "dry run", "none", "skip", "later"}:
+    if raw in {
+        "",
+        "dry-run",
+        "dry run",
+        "none",
+        "skip",
+        "later",
+        "skip for now",
+        "not now",
+        "no email yet",
+    }:
         return "dry-run"
     if "agentmail" in raw or "agent mail" in raw:
         return "agentmail"
     if "gmail" in raw:
         return "gmail"
-    if "imap" in raw or "smtp" in raw:
+    if "imap" in raw or "smtp" in raw or "my email" in raw or "email account" in raw or "inbox" in raw:
         return "imap"
     if raw in {"dry-run", "gmail", "imap", "smtp", "agentmail"}:
         return raw
     return "dry-run"
 
 
+def _flatten_answers(answers: dict[str, Any]) -> dict[str, Any]:
+    flat = dict(answers or {})
+    agent = flat.get("agent")
+    if isinstance(agent, dict):
+        flat.setdefault("agent_name", agent.get("name"))
+        flat.setdefault("agent_license", agent.get("license"))
+        flat.setdefault("agent_phone", agent.get("phone"))
+        flat.setdefault("agent_email", agent.get("email"))
+        flat.setdefault("compensation_percent", agent.get("compensation_percent"))
+    brokerage = flat.get("brokerage")
+    if isinstance(brokerage, dict):
+        flat.setdefault("brokerage_name", brokerage.get("name"))
+        flat.setdefault("brokerage_address", brokerage.get("address"))
+        flat.setdefault("brokerage_license", brokerage.get("license"))
+        flat.setdefault("brokerage_phone", brokerage.get("phone"))
+    return flat
+
+
 def apply_answers(answers: dict[str, Any], root: Path | None = None) -> dict[str, str]:
     root = root or repo_root()
     cfg = config_dir(root)
+    answers = _flatten_answers(answers)
     raw_path = answers.get("signing_path") or answers.get("signature_platform") or "docusign"
     signing_path = normalize_signing_path(str(raw_path))
     mode = str(answers.get("docusign_document_mode") or "separate").strip().lower()
