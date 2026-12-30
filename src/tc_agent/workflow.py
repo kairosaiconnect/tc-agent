@@ -41,6 +41,13 @@ def prepare_package(
     if not address:
         raise PrepareError("Offer JSON needs property_address")
 
+    if not setup_complete(root):
+        raise PrepareError(
+            "Setup is not complete. Run the setup interview in SKILL.md and apply the answers "
+            "with python -m tc_agent apply-setup <answers.json> before filling any form.",
+            {"setup_complete": False},
+        )
+
     brokerage = load_brokerage(root)
     packages_cfg = load_packages(root)
     pack = load_pack(root)

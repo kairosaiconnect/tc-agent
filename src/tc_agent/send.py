@@ -59,6 +59,61 @@ def _spots_for_folder(folder: Path, root: Path) -> list[dict[str, Any]]:
     return documents
 
 
+def _role_key(role: Any) -> str:
+    return str(role or "").strip().lower()
+
+
+def _required_send_roles(documents: list[dict[str, Any]]) -> list[str]:
+    roles: list[str] = []
+    seen: set[str] = set()
+    for doc in documents:
+        for spot in doc.get("spots") or []:
+            if spot.get("when") == "later":
+                continue
+            if not spot.get("required", True):
+                continue
+            role = str(spot.get("role") or "").strip()
+            key = _role_key(role)
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            roles.append(role)
+    return roles
+
+
+def complete_signers(
+    signers: list[dict[str, Any]],
+    documents: list[dict[str, Any]],
+    brokerage: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Fill the Licensee from brokerage setup when needed, then refuse a send that is missing a required signer."""
+    completed = [dict(signer) for signer in signers]
+    present = {_role_key(signer.get("role")) for signer in completed}
+    required_roles = _required_send_roles(documents)
+
+    if "licensee" in {_role_key(role) for role in required_roles} and "licensee" not in present:
+        agent = brokerage.get("agent") or {}
+        name = str(agent.get("name") or "").strip()
+        email = str(agent.get("email") or "").strip()
+        if not name or not email:
+            raise ValueError(
+                "This package needs a Licensee signer for the agent's signature and date. "
+                'Pass --signer "Licensee,Name,email", or finish brokerage setup so the agent name and email can be used.'
+            )
+        completed.append({"role": "Licensee", "name": name, "email": email})
+        present.add("licensee")
+
+    missing = [role for role in required_roles if _role_key(role) not in present]
+    if missing:
+        needed = ", ".join(missing)
+        raise ValueError(
+            f"Send is missing required signer role(s): {needed}. "
+            'Pass --signer "role,name,email" for each required signer. '
+            "Buyer2 is optional and is only needed when a co-buyer is on the deal."
+        )
+    return completed
+
+
 def send_for_signature(
     folder: Path,
     *,
@@ -72,6 +127,8 @@ def send_for_signature(
     require_approval(folder)
     brokerage = load_brokerage(root)
     path = signing_path_from_config(brokerage, provider_name)
+    documents = _spots_for_folder(folder, root)
+    signers = complete_signers(signers, documents, brokerage)
     if uses_dotloop_signing(path):
         uploaded = upload_package(folder, signers=signers, dry_run=dry_run, root=root)
         record = {
@@ -90,7 +147,6 @@ def send_for_signature(
             sync_status_for_folder(folder, "Out for Signature", root)
         return record
 
-    documents = _spots_for_folder(folder, root)
     missing = [d["name"] for d in documents if not Path(d["path"]).is_file()]
     if missing:
         raise FileNotFoundError(f"Draft PDFs missing: {', '.join(missing)}")

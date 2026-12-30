@@ -11,7 +11,7 @@ This repository is meant to be forked and customized for one brokerage. Package 
 
 ## First run: setup interview
 
-Check `config/brokerage.yaml`. If `setup_complete` is not true, stop and run this interview before filling any form. Ask one question at a time, in plain language. Wait for the answer.
+Check `config/brokerage.yaml`. If `setup_complete` is not true, stop and run this interview before filling any form. `python -m tc_agent prepare-offer` refuses to fill until setup is complete. Ask one question at a time, in plain language. Wait for the answer.
 
 1. What is your name as it should appear on forms?
 2. What is your real estate license number?
@@ -25,7 +25,7 @@ Check `config/brokerage.yaml`. If `setup_complete` is not true, stop and run thi
 10. Where do signed files go for brokerage compliance?
 11. If the brokerage uses a Dotloop loop template, what is the template id?
 12. Should client records live in local JSON or Notion?
-13. Should inbox checks and the listing-agent email use dry-run, Gmail, or IMAP?
+13. Should inbox checks and the listing-agent email use dry-run, Gmail, IMAP, or AgentMail?
 14. Walk through each transaction step and ask which forms are required, conditional, or optional: buyer agency signup, initial offer, counter, amendment, earnest money, and buyer agency amendment. Ask about private brokerage forms.
 15. Any other preferences, such as who usually holds earnest money, inspection days, or offer expiration time?
 
@@ -77,7 +77,9 @@ Nothing is sent without that approval. The send command refuses an unapproved ch
 - DocuSign is the e-signature provider. Only signatures, initials, and dates are placed. Everything else is already filled.
 - Use the signing path in `config/brokerage.yaml`, or the one the agent names: `docusign`, `dotloop`, or `docusign + dotloop compliance upload`.
 - For DocuSign, include the buyer and, when there is one, the co-buyer. Buyer signs before co-buyer unless the agent sets a different routing order.
-- Dry-run when keys are missing: `python -m tc_agent send <folder> --signer "Buyer,Name,email" --dry-run`.
+- Include the licensee when a form requires the agent's signature or date. If you omit `--signer "Licensee,Name,email"`, send fills the agent name and email from `config/brokerage.yaml`. If those values are missing, send stops instead of dropping the agent's spots.
+- A single-buyer deal does not need a Buyer2 signer. Pass Buyer2 only when a co-buyer is on the deal.
+- Dry-run when keys are missing: `python -m tc_agent send <folder> --signer "Buyer,Name,email" --signer "Licensee,Name,email" --dry-run`.
 - After a live DocuSign send, the combined signed PDF and the certificate of completion are saved to `transactions/<address>/signed/` by the webhook listener or by `python -m tc_agent poll`.
 - If the signing path is `dotloop`, create the loop and upload the merged PDF, then tell the agent to open the loop, place the signature and date boxes, and send in the Dotloop UI. The Dotloop API cannot do that step. See `docs/dotloop.md`.
 - If the signing path is `docusign + dotloop compliance upload`, send with DocuSign, then upload the signed package into the brokerage loop.

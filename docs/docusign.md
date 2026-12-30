@@ -87,7 +87,7 @@ Without an account id and a token, `send` stays in dry-run and writes the envelo
 - Builds one envelope for the whole approved package.
 - Uses separate documents by default, or one merged PDF when `docusign_document_mode` is `merged` or you pass `--document-mode merged`.
 - Places `signHere`, `initialHere`, and `dateSigned` tabs from the field maps, by PDF-point coordinates or by anchor text.
-- Routes the buyer before the co-buyer. Pass `--signer "Buyer,Name,email"` and `--signer "Buyer2,Name,email"`. An optional fourth value sets the routing order.
+- Routes the buyer before the co-buyer. Pass `--signer "Buyer,Name,email"` and, when there is a co-buyer, `--signer "Buyer2,Name,email"`. Pass `--signer "Licensee,Name,email"` when a form needs the agent's signature. If Licensee is omitted, send fills the agent name and email from brokerage setup, or stops if those values are missing. An optional fourth value sets the routing order. A single-buyer deal can omit Buyer2.
 - Sends only after `approve`.
 - If `TC_WEBHOOK_PUBLIC_URL` is set, the envelope includes an `eventNotification` for the completed event, posted to `/webhooks/docusign`. You can also point account-level DocuSign Connect at that URL.
 - If webhooks are not reachable, `python3 -m tc_agent poll` checks envelope status.
@@ -95,5 +95,5 @@ Without an account id and a token, `send` stays in dry-run and writes the envelo
 
 ```bash
 python3 -m tc_agent serve-webhooks --port 8787
-python3 -m tc_agent send transactions/<address> --signer "Buyer,Alex Buyer,alex.buyer@example.com" --signer "Buyer2,Jordan Buyer,jordan.buyer@example.com"
+python -m tc_agent send transactions/<address> --signer "Buyer,Alex Buyer,alex.buyer@example.com" --signer "Buyer2,Jordan Buyer,jordan.buyer@example.com" --signer "Licensee,Alex Agent,alex.agent@example.com"
 ```
