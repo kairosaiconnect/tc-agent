@@ -94,7 +94,7 @@ Keep the virtual environment active for the commands below. If you open a new te
 python -m tc_agent apply-setup examples/sample-setup.json
 ```
 
-6. Optional: copy `.env.example` to `.env` and add DocuSign credentials from your own account. See `docs/docusign.md`. Without keys, signature send stays in dry-run. Add Dotloop credentials only if the brokerage requires Dotloop. See `docs/dotloop.md`. For Notion, see `docs/notion-crm.md`. For a spoken offer, see `docs/voice.md`. For email, see `docs/email.md`.
+6. Optional: copy `.env.example` to `.env` and add DocuSign credentials from your own account. See `docs/docusign.md`. Without keys, signature send stays in dry-run. Leave `EMAIL_PROVIDER` blank in `.env` so the email provider chosen in the setup interview takes effect. Add Dotloop credentials only if the brokerage requires Dotloop. See `docs/dotloop.md`. For Notion, see `docs/notion-crm.md`. For a spoken offer, see `docs/voice.md`. For email, see `docs/email.md`.
 
 ## One command to draft an offer package
 

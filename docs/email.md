@@ -33,7 +33,7 @@ For a typical agent who wants ongoing inbox checks and listing-agent email, IMAP
 
 Google documents App Passwords at https://support.google.com/mail/answer/185833 and the Gmail IMAP/SMTP hosts at https://developers.google.com/workspace/gmail/imap/imap-smtp. Some Workspace accounts disable App Passwords. If yours does, use AgentMail or ask your admin.
 
-AgentMail is optional. Choose it when the host blocks SMTP, or when you already have an AgentMail inbox. Set the provider to `agentmail` and fill `AGENTMAIL_API_KEY` and `AGENTMAIL_INBOX_ID`.
+AgentMail is optional. Choose it when the host blocks SMTP, or when you already have an AgentMail inbox. Set the provider to `agentmail` and fill `AGENTMAIL_API_KEY` and `AGENTMAIL_INBOX_ID`. With that provider, `send-handoff` uses the AgentMail API. `check-inbox` reads IMAP when `IMAP_HOST`, `IMAP_USER`, and `IMAP_PASSWORD` are set. If those IMAP settings are missing, `check-inbox` reads the AgentMail API. An explicit `dry-run` provider never sends, even when AgentMail keys are present.
 
 The Gmail API path in this pack accepts only a raw `GMAIL_ACCESS_TOKEN`. It does not store a refresh token and it does not renew the access token. Google access tokens expire, usually after about one hour. Use Gmail API only for a short manual test.
 
@@ -42,9 +42,9 @@ The Gmail API path in this pack accepts only a raw `GMAIL_ACCESS_TOKEN`. It does
 1. Open https://console.cloud.google.com and create or select a project.
 2. Enable the Gmail API for that project.
 3. Configure the OAuth consent screen. For a personal Gmail account, choose External and add your own address as a test user.
-4. Create an OAuth client ID of type Desktop app.
+4. Create an OAuth client ID of type **Web application**. Under **Authorized redirect URIs**, add `https://developers.google.com/oauthplayground`. The Playground does not work with a Desktop app client.
 5. Open the OAuth 2.0 Playground at https://developers.google.com/oauthplayground.
-6. Click the gear icon, check **Use your own OAuth credentials**, and paste the client ID and client secret.
+6. Click the gear icon, check **Use your own OAuth credentials**, and paste the client ID and client secret from that Web application.
 7. In Step 1, enter these scopes, then click **Authorize APIs** and sign in with the Gmail account the agent will use:
    - `https://www.googleapis.com/auth/gmail.readonly`
    - `https://www.googleapis.com/auth/gmail.send`
@@ -70,9 +70,9 @@ Providers:
 - `dry-run`: default. Returns no messages. Send stays a local draft.
 - `gmail`: Gmail API with `GMAIL_ACCESS_TOKEN`. The token expires. See the steps above.
 - `imap`: `IMAP_HOST`, `IMAP_USER`, and `IMAP_PASSWORD` to read mail. `IMAP_MAILBOX` defaults to `INBOX`. If that mailbox cannot be selected, the check stops with an error instead of searching an unopened folder. Sending uses `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASSWORD`.
-- `agentmail`: send through AgentMail when `AGENTMAIL_API_KEY` and `AGENTMAIL_INBOX_ID` are set. Inbox checks still need Gmail or IMAP if you want `check-inbox` to read mail.
+- `agentmail`: send through the AgentMail API when `AGENTMAIL_API_KEY` and `AGENTMAIL_INBOX_ID` are set. `check-inbox` reads IMAP if IMAP settings are present, otherwise it reads the same AgentMail inbox through the API.
 
-Set `email.provider` in `config/brokerage.yaml` or `EMAIL_PROVIDER` in the environment. The environment variable wins when both are set.
+Set `email.provider` in `config/brokerage.yaml`. The setup interview writes that value. Leave `EMAIL_PROVIDER` blank in `.env` so that choice takes effect. If `EMAIL_PROVIDER` is set to a non-empty value, the environment overrides `config/brokerage.yaml`.
 
 ## Host email routines
 

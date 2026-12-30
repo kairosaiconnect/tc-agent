@@ -178,6 +178,76 @@ class AgentMailSender:
         }
 
 
+class AgentMailInbox:
+    name = "agentmail"
+
+    def configured(self) -> bool:
+        return bool(os.environ.get("AGENTMAIL_API_KEY", "").strip() and os.environ.get("AGENTMAIL_INBOX_ID", "").strip())
+
+    def _headers(self) -> dict[str, str]:
+        return {
+            "Authorization": f"Bearer {os.environ['AGENTMAIL_API_KEY'].strip()}",
+            "Accept": "application/json",
+        }
+
+    def fetch_recent(self, limit: int = 20) -> list[dict[str, Any]]:
+        if not self.configured():
+            return []
+        inbox_id = parse.quote(os.environ["AGENTMAIL_INBOX_ID"].strip(), safe="")
+        listed = http_json(
+            "GET",
+            f"https://api.agentmail.to/v0/inboxes/{inbox_id}/messages?limit={int(limit)}",
+            headers=self._headers(),
+        )
+        messages = []
+        for item in listed.get("messages") or []:
+            message_id = str(item.get("message_id") or "")
+            if not message_id:
+                continue
+            encoded_id = parse.quote(message_id, safe="")
+            raw = http_json(
+                "GET",
+                f"https://api.agentmail.to/v0/inboxes/{inbox_id}/messages/{encoded_id}",
+                headers=self._headers(),
+            )
+            attachments = []
+            for attachment in raw.get("attachments") or []:
+                attachment_id = str(attachment.get("attachment_id") or "")
+                if not attachment_id:
+                    continue
+                meta = http_json(
+                    "GET",
+                    f"https://api.agentmail.to/v0/inboxes/{inbox_id}/messages/{encoded_id}/attachments/{parse.quote(attachment_id, safe='')}",
+                    headers=self._headers(),
+                )
+                download_url = str(meta.get("download_url") or "")
+                blob = b""
+                if download_url:
+                    blob = _download_bytes(download_url)
+                attachments.append(
+                    {
+                        "filename": attachment.get("filename") or meta.get("filename") or "attachment.bin",
+                        "bytes": blob,
+                    }
+                )
+            messages.append(
+                {
+                    "id": raw.get("message_id") or message_id,
+                    "subject": raw.get("subject") or item.get("subject") or "",
+                    "from": raw.get("from") or item.get("from") or "",
+                    "body": raw.get("text") or raw.get("extracted_text") or raw.get("preview") or item.get("preview") or "",
+                    "attachments": attachments,
+                }
+            )
+        return messages
+
+
+def _download_bytes(url: str) -> bytes:
+    req = request.Request(url, method="GET")
+    with request.urlopen(req, timeout=60) as resp:
+        return resp.read()
+
+
 class GmailInbox:
     name = "gmail"
 
@@ -297,17 +367,29 @@ def _parse_gmail(raw: dict[str, Any], headers: dict[str, str]) -> dict[str, Any]
     }
 
 
+def _provider_name(provider: str | None = None) -> str:
+    env_name = (os.environ.get("EMAIL_PROVIDER") or "").strip().lower()
+    if env_name:
+        return env_name
+    return (provider or "dry-run").strip().lower() or "dry-run"
+
+
 def get_inbox(provider: str | None = None):
-    name = (os.environ.get("EMAIL_PROVIDER") or provider or "dry-run").strip().lower()
+    name = _provider_name(provider)
     if name == "gmail":
         return GmailInbox()
     if name in {"imap", "smtp"}:
         return ImapInbox()
+    if name == "agentmail":
+        imap = ImapInbox()
+        if imap.configured():
+            return imap
+        return AgentMailInbox()
     return DryRunInbox()
 
 
 def get_sender(provider: str | None = None):
-    name = (os.environ.get("EMAIL_PROVIDER") or provider or "dry-run").strip().lower()
+    name = _provider_name(provider)
     if name == "gmail":
         return GmailSender()
     if name == "agentmail":

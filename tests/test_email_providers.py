@@ -5,7 +5,17 @@ import pytest
 
 from tc_agent.crm.store import start_or_update_deal
 from tc_agent.handoff import approve_handoff, prepare_handoff, send_handoff
-from tc_agent.mail.providers import AgentMailSender, DryRunSender, GmailSender, ImapInbox, SmtpSender, get_sender
+from tc_agent.mail.providers import (
+    AgentMailInbox,
+    AgentMailSender,
+    DryRunInbox,
+    DryRunSender,
+    GmailSender,
+    ImapInbox,
+    SmtpSender,
+    get_inbox,
+    get_sender,
+)
 from tests.helpers import make_repo
 from tests.test_crm_and_handoff import _seed
 
@@ -60,6 +70,9 @@ def test_get_sender_respects_configured_provider(monkeypatch):
     assert isinstance(get_sender("agentmail"), DryRunSender)
     monkeypatch.setenv("EMAIL_PROVIDER", "agentmail")
     assert isinstance(get_sender("dry-run"), AgentMailSender)
+    monkeypatch.setenv("EMAIL_PROVIDER", "")
+    assert isinstance(get_sender("imap"), SmtpSender)
+    assert isinstance(get_inbox("imap"), ImapInbox)
 
 
 def test_send_handoff_uses_agentmail_only_after_approval(tmp_path: Path, monkeypatch):
@@ -100,6 +113,59 @@ def test_send_handoff_uses_agentmail_only_after_approval(tmp_path: Path, monkeyp
     assert sent["result"]["provider"] == "agentmail"
     assert calls == ["https://api.agentmail.to/v0/inboxes/inbox_123/messages/send"]
     assert sent["draft"]["status"] == "sent"
+
+
+def test_agentmail_inbox_reads_api_when_imap_is_absent(monkeypatch):
+    monkeypatch.delenv("EMAIL_PROVIDER", raising=False)
+    monkeypatch.delenv("IMAP_HOST", raising=False)
+    monkeypatch.delenv("IMAP_USER", raising=False)
+    monkeypatch.delenv("IMAP_PASSWORD", raising=False)
+    monkeypatch.setenv("AGENTMAIL_API_KEY", "am_test_key")
+    monkeypatch.setenv("AGENTMAIL_INBOX_ID", "tc@agentmail.to")
+    calls = []
+
+    def fake_http(method, url, headers=None, payload=None, timeout=60):
+        calls.append(url)
+        if url.endswith("/messages?limit=20"):
+            return {"messages": [{"message_id": "<msg-1@agentmail.to>", "subject": "Counter on 123 Sample Street"}]}
+        if "/attachments/" in url:
+            return {"download_url": "https://download.example.test/counter.pdf", "filename": "counter.pdf"}
+        return {
+            "message_id": "<msg-1@agentmail.to>",
+            "subject": "Counter on 123 Sample Street",
+            "from": "lee.lister@example.com",
+            "text": "Seller counteroffer for 123 Sample Street.",
+            "attachments": [{"attachment_id": "att_1", "filename": "counter.pdf"}],
+        }
+
+    monkeypatch.setattr("tc_agent.mail.providers.http_json", fake_http)
+    monkeypatch.setattr("tc_agent.mail.providers._download_bytes", lambda url: b"%PDF-counter")
+    inbox = get_inbox("agentmail")
+    assert isinstance(inbox, AgentMailInbox)
+    messages = inbox.fetch_recent()
+    assert len(messages) == 1
+    assert messages[0]["subject"] == "Counter on 123 Sample Street"
+    assert "123 Sample Street" in messages[0]["body"]
+    assert messages[0]["attachments"][0]["filename"] == "counter.pdf"
+    assert messages[0]["attachments"][0]["bytes"] == b"%PDF-counter"
+    assert calls[0] == "https://api.agentmail.to/v0/inboxes/tc%40agentmail.to/messages?limit=20"
+    assert isinstance(get_sender("agentmail"), AgentMailSender)
+    assert isinstance(get_sender("dry-run"), DryRunSender)
+    assert isinstance(get_inbox("dry-run"), DryRunInbox)
+
+
+def test_agentmail_inbox_reads_imap_when_imap_settings_are_present(monkeypatch):
+    monkeypatch.delenv("EMAIL_PROVIDER", raising=False)
+    monkeypatch.setenv("AGENTMAIL_API_KEY", "am_test_key")
+    monkeypatch.setenv("AGENTMAIL_INBOX_ID", "inbox_123")
+    monkeypatch.setenv("IMAP_HOST", "imap.example.com")
+    monkeypatch.setenv("IMAP_USER", "agent@example.com")
+    monkeypatch.setenv("IMAP_PASSWORD", "secret")
+    assert isinstance(get_inbox("agentmail"), ImapInbox)
+    assert isinstance(get_sender("agentmail"), AgentMailSender)
+    monkeypatch.setenv("EMAIL_PROVIDER", "dry-run")
+    assert isinstance(get_inbox("agentmail"), DryRunInbox)
+    assert isinstance(get_sender("agentmail"), DryRunSender)
 
 
 def test_imap_select_failure_raises_before_search(monkeypatch):
