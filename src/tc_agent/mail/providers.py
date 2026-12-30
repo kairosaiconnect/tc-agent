@@ -194,13 +194,16 @@ class AgentMailInbox:
         if not self.configured():
             return []
         inbox_id = parse.quote(os.environ["AGENTMAIL_INBOX_ID"].strip(), safe="")
+        # Unfiltered list includes the inbox's own sent mail. Ask for received only.
         listed = http_json(
             "GET",
-            f"https://api.agentmail.to/v0/inboxes/{inbox_id}/messages?limit={int(limit)}",
+            f"https://api.agentmail.to/v0/inboxes/{inbox_id}/messages?limit={int(limit)}&labels=received",
             headers=self._headers(),
         )
         messages = []
         for item in listed.get("messages") or []:
+            if not _agentmail_is_received(item):
+                continue
             message_id = str(item.get("message_id") or "")
             if not message_id:
                 continue
@@ -210,6 +213,8 @@ class AgentMailInbox:
                 f"https://api.agentmail.to/v0/inboxes/{inbox_id}/messages/{encoded_id}",
                 headers=self._headers(),
             )
+            if not _agentmail_is_received(item, raw):
+                continue
             attachments = []
             for attachment in raw.get("attachments") or []:
                 attachment_id = str(attachment.get("attachment_id") or "")
@@ -240,6 +245,23 @@ class AgentMailInbox:
                 }
             )
         return messages
+
+
+def _agentmail_labels(*payloads: dict[str, Any]) -> set[str]:
+    labels: set[str] = set()
+    for payload in payloads:
+        for label in payload.get("labels") or []:
+            text = str(label).strip().lower()
+            if text:
+                labels.add(text)
+    return labels
+
+
+def _agentmail_is_received(*payloads: dict[str, Any]) -> bool:
+    labels = _agentmail_labels(*payloads)
+    if not labels:
+        return True
+    return "received" in labels and "sent" not in labels
 
 
 def _download_bytes(url: str) -> bytes:

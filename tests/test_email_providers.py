@@ -126,8 +126,16 @@ def test_agentmail_inbox_reads_api_when_imap_is_absent(monkeypatch):
 
     def fake_http(method, url, headers=None, payload=None, timeout=60):
         calls.append(url)
-        if url.endswith("/messages?limit=20"):
-            return {"messages": [{"message_id": "<msg-1@agentmail.to>", "subject": "Counter on 123 Sample Street"}]}
+        if "/messages?" in url:
+            return {
+                "messages": [
+                    {
+                        "message_id": "<msg-1@agentmail.to>",
+                        "subject": "Counter on 123 Sample Street",
+                        "labels": ["received", "unread"],
+                    }
+                ]
+            }
         if "/attachments/" in url:
             return {"download_url": "https://download.example.test/counter.pdf", "filename": "counter.pdf"}
         return {
@@ -135,6 +143,7 @@ def test_agentmail_inbox_reads_api_when_imap_is_absent(monkeypatch):
             "subject": "Counter on 123 Sample Street",
             "from": "lee.lister@example.com",
             "text": "Seller counteroffer for 123 Sample Street.",
+            "labels": ["received", "unread"],
             "attachments": [{"attachment_id": "att_1", "filename": "counter.pdf"}],
         }
 
@@ -148,10 +157,55 @@ def test_agentmail_inbox_reads_api_when_imap_is_absent(monkeypatch):
     assert "123 Sample Street" in messages[0]["body"]
     assert messages[0]["attachments"][0]["filename"] == "counter.pdf"
     assert messages[0]["attachments"][0]["bytes"] == b"%PDF-counter"
-    assert calls[0] == "https://api.agentmail.to/v0/inboxes/tc%40agentmail.to/messages?limit=20"
+    assert calls[0] == "https://api.agentmail.to/v0/inboxes/tc%40agentmail.to/messages?limit=20&labels=received"
     assert isinstance(get_sender("agentmail"), AgentMailSender)
     assert isinstance(get_sender("dry-run"), DryRunSender)
     assert isinstance(get_inbox("dry-run"), DryRunInbox)
+
+
+def test_agentmail_inbox_returns_only_received_messages(monkeypatch):
+    monkeypatch.delenv("EMAIL_PROVIDER", raising=False)
+    monkeypatch.delenv("IMAP_HOST", raising=False)
+    monkeypatch.delenv("IMAP_USER", raising=False)
+    monkeypatch.delenv("IMAP_PASSWORD", raising=False)
+    monkeypatch.setenv("AGENTMAIL_API_KEY", "am_test_key")
+    monkeypatch.setenv("AGENTMAIL_INBOX_ID", "tc@agentmail.to")
+    fetched = []
+
+    def fake_http(method, url, headers=None, payload=None, timeout=60):
+        fetched.append(url)
+        if "/messages?" in url:
+            return {
+                "messages": [
+                    {
+                        "message_id": "<sent-handoff@agentmail.to>",
+                        "subject": "Signed offer package for 123 Sample Street",
+                        "from": "tc@agentmail.to",
+                        "labels": ["sent"],
+                    },
+                    {
+                        "message_id": "<counter-1@agentmail.to>",
+                        "subject": "Counter on 123 Sample Street",
+                        "from": "lee.lister@example.com",
+                        "labels": ["received"],
+                    },
+                ]
+            }
+        if "sent-handoff" in url:
+            raise AssertionError("Sent handoff mail should not be fetched as incoming")
+        return {
+            "message_id": "<counter-1@agentmail.to>",
+            "subject": "Counter on 123 Sample Street",
+            "from": "lee.lister@example.com",
+            "text": "Seller counteroffer for 123 Sample Street.",
+            "labels": ["received"],
+            "attachments": [],
+        }
+
+    monkeypatch.setattr("tc_agent.mail.providers.http_json", fake_http)
+    messages = AgentMailInbox().fetch_recent()
+    assert [message["id"] for message in messages] == ["<counter-1@agentmail.to>"]
+    assert all("sent-handoff" not in url for url in fetched[1:])
 
 
 def test_agentmail_inbox_reads_imap_when_imap_settings_are_present(monkeypatch):
