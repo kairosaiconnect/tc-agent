@@ -17,11 +17,19 @@ from tc_agent.paths import repo_root, transactions_dir
 from tc_agent.slug import address_slug
 
 
+def crm_provider_name(provider: str | None = None) -> str:
+    """Return the CRM provider. A blank CRM_PROVIDER leaves brokerage.yaml in charge."""
+    env_name = (os.environ.get("CRM_PROVIDER") or "").strip().lower()
+    if env_name:
+        return env_name
+    return (provider or "local").strip().lower() or "local"
+
+
 def get_store(root: Path | None = None):
     root = root or repo_root()
     brokerage = load_brokerage(root)
     crm = brokerage.get("crm") or {}
-    provider = str(os.environ.get("CRM_PROVIDER") or crm.get("provider") or "local").strip().lower()
+    provider = crm_provider_name(crm.get("provider"))
     if provider == "notion":
         return NotionStore()
     path = Path(crm.get("local_path") or "crm/store.json")

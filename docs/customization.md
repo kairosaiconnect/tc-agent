@@ -15,7 +15,7 @@ Fork the repository. Each brokerage should keep its own fork, because required f
 
 ## Setup interview
 
-On first run, `setup_complete` in `config/brokerage.yaml` is false. The assistant in `SKILL.md` asks:
+On first run, `setup_complete` in `config/brokerage.yaml` is false. The assistant follows the full first-run setup in `SKILL.md`. During the interview it asks, skipping questions that do not apply and allowing optional items to be skipped:
 
 - state and brokerage
 - agent name, license, phone, and email

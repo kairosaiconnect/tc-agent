@@ -49,7 +49,7 @@ The Gmail API path in this pack accepts only a raw `GMAIL_ACCESS_TOKEN`. It does
    - `https://www.googleapis.com/auth/gmail.readonly`
    - `https://www.googleapis.com/auth/gmail.send`
 8. In Step 2, click **Exchange authorization code for tokens**.
-9. Copy the `access_token` value into `GMAIL_ACCESS_TOKEN` in `.env`. Do not commit that file. Do not paste the token into chat.
+9. Put the `access_token` value in `GMAIL_ACCESS_TOKEN` in `.env`. Do not commit that file. Do not paste the token into chat.
 10. Set `email.provider` to `gmail` or set `EMAIL_PROVIDER=gmail`.
 
 When the token expires, Gmail calls fail until you paste a new access token. The Playground can mint another token from the refresh token, but this pack never reads that refresh token. For day-to-day use, switch to IMAP/SMTP or AgentMail.

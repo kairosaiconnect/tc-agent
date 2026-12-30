@@ -21,7 +21,8 @@ from tc_agent.inbox_monitor import check_inbox
 from tc_agent.paths import repo_root
 from tc_agent.review import approve_checklist
 from tc_agent.send import send_for_signature
-from tc_agent.setup_interview import QUESTIONS, apply_answers, setup_complete
+from tc_agent.readiness import readiness_report
+from tc_agent.setup_interview import QUESTIONS, apply_answers
 from tc_agent.signed_docs import poll_all, poll_folder, serve
 from tc_agent.workflow import PrepareError, prepare_package
 
@@ -91,7 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("folder")
     p.add_argument("source")
 
-    sub.add_parser("setup-status", help="Show whether first-run setup is complete")
+    sub.add_parser("setup-status", help="Report setup answers, blank forms, and whether chosen credentials are present")
+    sub.add_parser("readiness", help="Same readiness report as setup-status. Does not send anything.")
     sub.add_parser("interview-questions", help="Print the setup interview questions")
 
     p = sub.add_parser("apply-setup", help="Write setup interview answers into config")
@@ -198,8 +200,8 @@ def main(argv: list[str] | None = None) -> int:
             print(result["buyer_draft"])
             print(f"\n{result['notice']}")
             return 0
-        if args.cmd == "setup-status":
-            _print({"setup_complete": setup_complete(root)})
+        if args.cmd in {"setup-status", "readiness"}:
+            _print(readiness_report(root))
             return 0
         if args.cmd == "interview-questions":
             _print(QUESTIONS)

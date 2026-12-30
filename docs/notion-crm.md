@@ -1,6 +1,6 @@
 # Notion CRM
 
-The client store is pluggable. `crm.provider` in `config/brokerage.yaml` is `local` or `notion`. `CRM_PROVIDER` in the environment overrides that.
+The client store is pluggable. `crm.provider` in `config/brokerage.yaml` is `local` or `notion`. The setup interview writes that value. Leave `CRM_PROVIDER` blank in `.env` so that choice takes effect. If `CRM_PROVIDER` is set to a non-empty value, the environment overrides `config/brokerage.yaml`.
 
 Local JSON is for demos and tests. Copy `examples/crm-demo.json` to `crm/store.json`.
 
@@ -29,9 +29,9 @@ Deal Status values: Drafting, Awaiting Review, Out for Signature, Signed, Sent t
 
 ## Create the databases
 
-1. Create a Notion internal integration and copy the token to `NOTION_TOKEN`.
+1. Create a Notion internal integration. Put the token in `NOTION_TOKEN` in `.env`. Do not paste the token into chat.
 2. Create or open a parent page and share it with the integration.
-3. Copy the page id into `NOTION_PARENT_PAGE_ID`.
+3. Copy the page id into `NOTION_PARENT_PAGE_ID` in `.env`.
 4. Preview the schema:
 
 ```bash
@@ -44,7 +44,7 @@ python3 -m tc_agent crm-setup-notion --dry-run
 python3 -m tc_agent crm-setup-notion --parent-page-id "PAGE_ID"
 ```
 
-6. Put the three database ids in `.env`.
+6. Put the three database ids in `.env`. Do not paste tokens into chat.
 
 The setup command creates Clients and Agents first, then Deals with relations to those databases.
 

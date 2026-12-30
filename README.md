@@ -1,10 +1,41 @@
 # TC Agent
 
+Copy this prompt and give it to your AI assistant:
+
+```
+Install tc-agent from https://github.com/kairosaiconnect/tc-agent and walk me through first-time setup. Follow SKILL.md. You do the installing, the virtual environment, the .env file, placing my blank forms, the readiness check, and a practice run. Ask me only for my blank forms, the setup questions, and any account steps I must do myself. Ask one question at a time. Never ask me to paste passwords, API keys, or tokens into this chat. If you cannot run commands on a computer, say so and stop.
+```
+
+This only works if that assistant can run commands on a computer and keep files there. Grok Bot, Cursor, Claude Code, and similar coding agents can. A chat window that can only talk, such as many ChatGPT or Claude Project sessions, cannot install this pack. If the assistant cannot run commands, it should say so plainly. Do not treat a chat-only session as a finished install.
+
+The assistant should do the technical work. You only need to answer questions, hand over your blank forms, and create or approve accounts when a live connection needs that.
+
 A portable Transaction Coordinator assistant for real estate agents. You tell it the deal in plain language. It picks the forms for that step from your brokerage config, fills the blanks, and stops for your review. Nothing is sent for signature until you approve.
 
 **Fork this repository and customize it for your brokerage.** The Mississippi files are a starter pack, not a universal form list. Brokerages differ on which forms are required, and many brokerages have private forms of their own.
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE).
+
+## What you need before starting
+
+Only Mississippi buyer-side forms are pre-mapped. If you work in another state, you must map your own forms. Listing-side forms are not mapped yet.
+
+Required:
+
+- An AI assistant that can run commands on a computer
+- Python 3.10 or newer, which the assistant can check and help install
+- Your licensed blank forms from your association or broker
+- Your brokerage details: firm name, mailing address, license number, and phone
+- Your own name, license number, phone, and email as they should print on forms
+
+Optional, and only if you want that live connection:
+
+- DocuSign, on your own account, if you want live signature requests. Practice runs can stay in dry-run without keys.
+- Client records in a local file, which needs no extra account, or in Notion, which needs a Notion account and keys
+- Email for inbox checks and the listing-agent draft. Dry-run needs no mailbox. Live email needs Gmail, IMAP/SMTP, or AgentMail.
+- Dotloop, only if the brokerage requires Dotloop
+
+You do not need to paste any password or key into chat.
 
 ## What it does
 
@@ -39,8 +70,58 @@ Confirm current pricing and plan features on DocuSign's real estate page before 
 - A property built before 1978 stops the offer. The starter pack lists the lead-paint disclosure as a conditional form, but that form is marked unavailable. `prepare-offer` will not fill the rest of the package until you add your own blank disclosure and a field map, or your broker tells you a different path.
 - Listing-side forms are not mapped. This pack fills buyer-side forms. Add listing blanks and maps yourself if you need them. See `docs/mapping-new-forms.md`.
 - The sample offer cannot run until your own blank PDFs are in `templates/buyer/`. This repository does not ship those forms.
+- Only Mississippi buyer-side forms are pre-mapped. Other states must map their own forms.
 
-## 10-minute setup
+## First-time setup
+
+This is not a 10-minute install. Gathering your blank forms and any DocuSign, Notion, or email accounts takes as long as those accounts take. The assistant should walk the whole path in order:
+
+1. Check that it can run commands. If it cannot, stop and say so.
+2. Clone or open the repository, create a virtual environment, and install dependencies.
+3. Copy `.env.example` to `.env`. Leave `CRM_PROVIDER` and `EMAIL_PROVIDER` blank so the interview choices take effect.
+4. Ask you for your blank forms, then rename and place them in the right folders. Do not commit those PDFs.
+5. Run the setup interview. Skip questions that do not apply. Offer the defaults. Optional items can be skipped.
+6. Walk each chosen connection one step at a time: DocuSign, local records or Notion, email, and Dotloop only if needed.
+7. Run `python -m tc_agent setup-status` and tell you what is ready and what is missing.
+8. Do a practice run with the sample offer and a dry-run send. Nothing is sent.
+
+Give the assistant `SKILL.md`. Assistants do not load that file automatically. Platform notes:
+
+- ChatGPT: `docs/chatgpt.md`
+- Claude: `docs/claude.md`
+- Grok Bot / Cursor: `docs/grok-bot.md`
+- Claude Code reads `CLAUDE.md`. Codex-style agents read `AGENTS.md`. Both files tell the assistant to follow the first-run setup in `SKILL.md`.
+
+On first run, `setup_complete` in `config/brokerage.yaml` is false. `prepare-offer` stops until setup is complete. You can rerun the interview or edit the config files later.
+
+## Practice run
+
+Use this only after the readiness check says the sample offer forms are in place. The sample uses fake names and a fake address. It does not send a live envelope.
+
+The sample offer needs these buyer blanks in `templates/buyer/`:
+
+- `f1-contract.pdf`
+- `f27-buyer-disclosure.pdf`
+- `mrec-working-with-broker.pdf`
+
+```bash
+python -m tc_agent prepare-offer examples/sample-offer.json
+```
+
+That writes filled drafts and a checklist under `transactions/123-sample-street/`. Review the checklist and the PDFs. Approve only if the drafts look right, then send with `--dry-run` so nothing leaves the computer:
+
+```bash
+python -m tc_agent approve transactions/123-sample-street --by "Your Name"
+python -m tc_agent send transactions/123-sample-street --signer "Buyer,Alex Buyer,alex.buyer@example.com" --signer "Buyer2,Jordan Buyer,jordan.buyer@example.com" --signer "Licensee,Alex Agent,alex.agent@example.com" --dry-run
+```
+
+If you omit `--signer` for Licensee, send fills the agent name and email from `config/brokerage.yaml`. If those values are missing, send stops with an error instead of dropping the agent's signature and date. A single-buyer deal can omit Buyer2. Include Buyer2 only when a co-buyer is on the deal.
+
+A live send still needs your explicit approval, and it needs DocuSign keys in `.env`. The practice run above stays in dry-run.
+
+## Advanced: manual install and commands
+
+Use this section only if you are installing without an assistant, or if the assistant asks you to run a command yourself.
 
 1. Clone the repository (or clone your fork):
 
@@ -83,37 +164,12 @@ python -m pip install -e .
 Keep the virtual environment active for the commands below. If you open a new terminal, activate it again.
 
 3. Download your own blank forms from your association or broker and save them in `templates/buyer/` before you run the sample offer. Do not commit those PDFs. See `templates/buyer/GET-YOUR-STATE-FORMS.md`.
-4. Give the assistant `SKILL.md`. Assistants do not load that file automatically. Platform notes:
-   - ChatGPT: `docs/chatgpt.md`
-   - Claude: `docs/claude.md`
-   - Grok Bot / Cursor: `docs/grok-bot.md`
-   - Claude Code reads `CLAUDE.md`. Codex-style agents read `AGENTS.md`. Both files tell the assistant to follow `SKILL.md`.
-5. On first run, `setup_complete` in `config/brokerage.yaml` is false. `prepare-offer` stops until setup is complete. The assistant runs the setup interview in `SKILL.md`. It asks about your state, brokerage, required forms for each step, signing path, CRM, email, compliance destination, and preferences. It writes `config/brokerage.yaml`, updates `config/packages.yaml`, and writes `BROKERAGE_RULES.md`. You can rerun the interview or edit those files anytime. For a local sample, you can apply the demo answers:
+4. Copy `.env.example` to `.env`. Leave `CRM_PROVIDER` and `EMAIL_PROVIDER` blank unless you mean to override the interview. Put keys in `.env`. Never commit `.env`.
+5. For a local sample, you can apply the demo answers:
 
 ```bash
 python -m tc_agent apply-setup examples/sample-setup.json
 ```
-
-6. Optional: copy `.env.example` to `.env` and add DocuSign credentials from your own account. See `docs/docusign.md`. Without keys, signature send stays in dry-run. Leave `EMAIL_PROVIDER` blank in `.env` so the email provider chosen in the setup interview takes effect. Add Dotloop credentials only if the brokerage requires Dotloop. See `docs/dotloop.md`. For Notion, see `docs/notion-crm.md`. For a spoken offer, see `docs/voice.md`. For email, see `docs/email.md`.
-
-## One command to draft an offer package
-
-Finish setup, then put your own blank PDFs in `templates/buyer/`. The sample JSON is only a dry run of the filler. It does not include the forms.
-
-```bash
-python -m tc_agent prepare-offer examples/sample-offer.json
-```
-
-That writes filled drafts and a checklist under `transactions/123-sample-street/`. The sample JSON already confirms the demo conditions. On a real file, the assistant must confirm conditional forms with you before filling.
-
-Review the checklist, then approve only if the drafts are right:
-
-```bash
-python -m tc_agent approve transactions/123-sample-street --by "Your Name"
-python -m tc_agent send transactions/123-sample-street --signer "Buyer,Alex Buyer,alex.buyer@example.com" --signer "Buyer2,Jordan Buyer,jordan.buyer@example.com" --signer "Licensee,Alex Agent,alex.agent@example.com" --dry-run
-```
-
-If you omit `--signer` for Licensee, send fills the agent name and email from `config/brokerage.yaml`. If those values are missing, send stops with an error instead of dropping the agent's signature and date. A single-buyer deal can omit Buyer2. Include Buyer2 only when a co-buyer is on the deal.
 
 ## Customize packages and brokerage forms
 
@@ -126,6 +182,7 @@ If you omit `--signer` for Licensee, send fills the agent name and email from `c
 
 ```bash
 python -m tc_agent setup-status
+python -m tc_agent readiness
 python -m tc_agent interview-questions
 python -m tc_agent apply-setup examples/sample-setup.json
 python -m tc_agent grid templates/buyer/f1-contract.pdf --page 1 --out /tmp/f1-grid.png
@@ -141,6 +198,8 @@ python -m tc_agent prepare-handoff transactions/123-sample-street
 python -m tc_agent approve-handoff transactions/123-sample-street --by "Your Name"
 python -m tc_agent send-handoff transactions/123-sample-street --dry-run
 ```
+
+`setup-status` and `readiness` report setup answers, expected blank forms, and whether the chosen signing, CRM, and email credentials are present. They never print secret values and they do not send anything.
 
 Copy `examples/crm-demo.json` to `crm/store.json` before the local CRM lookup. That demo file uses the fake clients Alex Buyer and Alexis Buyer.
 
